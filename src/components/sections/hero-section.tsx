@@ -1,34 +1,29 @@
+import { PortfolioImage } from "@/components/ui/portfolio-image";
 import { hero } from "@/content/site";
 import { routes } from "@/lib/routes";
 import { TrackedButtonLink } from "@/components/analytics/tracked-button-link";
-import { ButtonLink } from "@/components/ui/button";
 import { ProofChips } from "./proof-chips";
-import { HeroAnimationPanel } from "@/components/visuals/hero-animation-panel";
 
 export function HeroSection() {
   return (
-    <section className="hero-section" id="top">
-      <div className="hero-section__copy">
-        <p className="hero-section__meta">
-          <span aria-hidden="true" className="hero-section__meta-icon">
-            ≋
-          </span>
-          {hero.meta}
-        </p>
+    <section className="folio-frame folio-intro">
+      <div className="folio-profile">
+        <div className="folio-identity">
+          <PortfolioImage asset="portrait" alt="Brian Li" />
+          <p className="section-label">{hero.meta}<span>{hero.school}</span></p>
+        </div>
         <h1>{hero.title}</h1>
-        <p className="hero-section__summary">{hero.summary}</p>
-        <p className="hero-section__focus">{hero.focus}</p>
-        <div className="hero-section__actions" aria-label="Primary actions" role="group">
-          <ButtonLink href={routes.keres} variant="primary">
-            View KERES
-          </ButtonLink>
-          <TrackedButtonLink href={routes.resumePdf} location="hero" variant="quiet">
+        <p className="folio-body">{hero.focus}</p>
+        <div className="folio-actions">
+          <a className="button button--primary" href="#keres-replay" id="view-keres-replay">
+            View replay ↓
+          </a>
+          <TrackedButtonLink href={routes.portfolioResume} location="hero" variant="quiet">
             Download resume
           </TrackedButtonLink>
         </div>
-        <ProofChips />
       </div>
-      <HeroAnimationPanel />
+      <ProofChips />
     </section>
   );
 }

@@ -29,28 +29,35 @@ export const navItems = [
 ] as const;
 
 export const hero = {
-  meta: `${professionalPositioning.title} - hardware/software systems - Cal Poly SLO`,
-  title: "I build and test hardware-software systems for reliable behavior in the real world.",
+  meta: professionalPositioning.title,
+  school: "Cal Poly SLO",
+  title: "I love to solve people‑oriented problems.",
   summary:
     "A systems lab notebook spanning software verification, simulation, embedded engineering, and community technology - designed for the messy path between raw data and dependable behavior.",
-  focus: `Focused on ${professionalPositioning.focusAreas}.`,
+  focus: "I test software at Boeing with Python and pytest. At Booz Allen Hamilton, I used simulations to compare how drones coordinate.",
 };
 
 export const proofChips = [
   {
     title: "KERES",
-    proof: "simulation, PX4 control, experiments, and replay",
+    category: "Simulation",
+    proof: "A multi-drone simulation with PX4 control and replay for comparing coordination strategies.",
     href: routes.keres,
+    image: "ring-sketch",
   },
   {
     title: "ReBalance",
-    proof: "4 FSR sensors + 20 Hz Web Serial feedback",
+    category: "Sensor feedback",
+    proof: "Four pressure sensors and a Web Serial connection turn noisy readings into a balance cue.",
     href: routes.rebalance,
+    image: "rebalance",
   },
   {
     title: "Flip That Digit",
-    proof: "SystemVerilog/Assembly on Basys3",
+    category: "Embedded systems",
+    proof: "A Basys3 game that handles button presses and releases with SystemVerilog and Assembly.",
     href: routes.flipThatDigit,
+    image: "basys3",
   },
 ] as const;
 

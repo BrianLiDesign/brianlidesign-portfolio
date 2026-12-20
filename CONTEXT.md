@@ -39,3 +39,7 @@ _Avoid_: Work experience, extracurriculars
 **Provisional role scope**:
 Role-informed descriptive copy supported by available project evidence but not yet confirmed as Brian's exact responsibilities or outcomes.
 _Avoid_: Verified accomplishment, inferred metric
+
+**Credibility note**:
+A short statement attached to a section heading that tells a hiring reader how to judge the evidence in that section.
+_Avoid_: Impact metric, disclaimer, subtitle

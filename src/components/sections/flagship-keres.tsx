@@ -2,32 +2,32 @@ import { ButtonLink } from "@/components/ui/button";
 import { KeresReplay } from "@/components/keres/keres-replay";
 import { SectionLabel } from "@/components/ui/section-label";
 import { routes } from "@/lib/routes";
+import { keresProject } from "@/content/keres";
 
 export function FlagshipKeres() {
   return (
     <section className="flagship-section flagship-section--keres" id="keres">
       <div className="flagship-section__copy">
-        <SectionLabel>Flagship case study · Simulation trace</SectionLabel>
-        <h2>KERES turns coordinated simulation into evidence engineers can inspect.</h2>
+        <SectionLabel>Flagship case study · Simulation prototype</SectionLabel>
+        <h2>KERES / What makes two simulation runs comparable?</h2>
         <div className="flagship-keres-brief" aria-label="KERES project summary" role="group">
           <dl>
             <div>
               <dt>Problem</dt>
-              <dd>A visual swarm demo could not support controlled engineering comparison by itself.</dd>
+              <dd>Watching a swarm move tells you little about which strategy worked better.</dd>
             </div>
             <div>
-              <dt>System</dt>
-              <dd>Coordination, PX4 control, event accounting, metrics, and replay.</dd>
+              <dt>My role</dt>
+              <dd>As a systems engineering intern, I helped integrate PX4 control and compare strategies using matched random seeds and recorded events.</dd>
             </div>
             <div>
               <dt>Boundary</dt>
-              <dd>Simulation prototype—not physical-drone deployment.</dd>
+              <dd>Simulation prototype only. No physical drone deployment.</dd>
             </div>
           </dl>
           <div className="flagship-keres-brief__proof">
-            <span>7 strategies</span>
-            <span>6 formations</span>
-            <span>417 passing tests</span>
+            <span>7 coordination strategies · 6 formation families</span>
+            <span>{keresProject.verification[0]}</span>
           </div>
         </div>
         <ButtonLink href={routes.keres} variant="primary">

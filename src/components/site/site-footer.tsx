@@ -1,11 +1,15 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import { Download } from "lucide-react";
 import { SiteLink } from "@/components/ui/site-link";
 import { footerLinks, sourceCodeUrl } from "@/content/site";
 import { professionalPositioning } from "@/content/positioning";
-import { routes } from "@/lib/routes";
+import { routes, siteHref } from "@/lib/routes";
 
 export function SiteFooter() {
+  const resume = siteHref(usePathname(), routes.resumePdf);
   return (
     <footer className="site-footer">
       <div>
@@ -20,7 +24,7 @@ export function SiteFooter() {
           <p>Work</p>
           <SiteLink href={routes.caseStudies}>Case Studies</SiteLink>
           <SiteLink href={routes.debugLog}>Debug Log</SiteLink>
-          <SiteLink href={routes.resumePdf}>Resume</SiteLink>
+          <SiteLink href={resume}>Resume</SiteLink>
         </div>
         <div>
           <p>Projects</p>
@@ -50,7 +54,7 @@ export function SiteFooter() {
         <TrackedAnchor
           analytics={{ kind: "resume", location: "footer" }}
           className="site-footer__link site-footer__link--resume"
-          href={routes.resumePdf}
+          href={resume}
         >
           <Download
             aria-hidden="true"

@@ -1,31 +1,24 @@
-import Image from "next/image";
+import { PortfolioImage } from "@/components/ui/portfolio-image";
 import { communityBridge } from "@/content/site";
-import { OceanCurrentLines } from "@/components/visuals/ocean-current-lines";
 import { SectionLabel } from "@/components/ui/section-label";
+import { SiteLink } from "@/components/ui/site-link";
+import { routes } from "@/lib/routes";
 
 export function CommunityBridge() {
   return (
-    <section className="community-bridge" id="about">
-      <OceanCurrentLines />
+    <section className="folio-frame folio-story" id="about">
       <div>
         <SectionLabel>{communityBridge.label}</SectionLabel>
         <h2>{communityBridge.title}</h2>
-        <figure className="community-bridge__portrait">
-          <Image
-            alt="Brian Li portrait outdoors in Hawaii light"
-            fill
-            sizes="(max-width: 980px) 180px, 220px"
-            src="/assets/images/personal/brian-li-portrait-vertical.jpg"
-          />
-        </figure>
-      </div>
-      <div className="community-bridge__copy">
-        {communityBridge.lines.map((line, index) => (
-          <p className={index === 0 ? "community-bridge__lead" : ""} key={line}>
-            {line}
-          </p>
+        {communityBridge.lines.map((line) => (
+          <p className="folio-body" key={line}>{line}</p>
         ))}
+        <SiteLink href={routes.about}>More about me →</SiteLink>
       </div>
+      <figure>
+        <PortfolioImage asset="community" alt="Volunteers helping community members with devices around a table" />
+        <figcaption className="section-label">Field notes / Community technology</figcaption>
+      </figure>
     </section>
   );
 }

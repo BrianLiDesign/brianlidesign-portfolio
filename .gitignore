@@ -14,3 +14,7 @@ tsconfig.tsbuildinfo
 Thumbs.db
 
 .vercel
+
+# Browser test output
+/test-results
+/playwright-report

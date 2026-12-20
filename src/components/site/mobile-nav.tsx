@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { SiteLink } from "@/components/ui/site-link";
 import { footerLinks, navItems } from "@/content/site";
 import { trackNavClick } from "@/lib/analytics-events";
+import { siteHref } from "@/lib/routes";
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -83,7 +84,7 @@ export function MobileNav() {
               className={`mobile-nav__link${
                 isActivePath(pathname, item.href) ? " mobile-nav__link--active" : ""
               }`}
-              href={item.href}
+              href={siteHref(pathname, item.href)}
               key={item.href}
               onClick={() => {
                 trackNavClick(item.label, "mobile");

@@ -28,4 +28,20 @@
   --max-width: 1180px;
   --color-seven-on: #39ff14;
   --color-seven-off: rgba(9, 59, 9, 0.28);
+
+  /* Role tokens (ADR-0004). Values are the folio homepage theme; a route opts into a
+     theme by consuming roles, and a theme changes values, never names or breakpoints. */
+  --color-accent: var(--color-teal-dark);
+  --rule: 1px solid var(--color-line);
+  --color-copy: #464640;
+  --font-story: Georgia, "Times New Roman", serif;
+  --type-title: clamp(2.4rem, 4vw, 3.55rem);
+  --type-heading: clamp(2rem, 3vw, 2.875rem);
+  --type-project: clamp(1.65rem, 2.65vw, 2.4rem);
+  --type-label: 0.75rem;
+  --space-unit: 0.5rem;
+  --space-gap: clamp(1.25rem, 2.3vw, 2rem);
+  --space-gutter: max(var(--space-page), (100% - var(--max-width)) / 2);
+  --space-section: clamp(2.5rem, 5vw, 4.75rem);
+  --motion-color: 160ms ease-out;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { Pause, Play, RotateCcw } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 const phases = [
@@ -27,16 +27,19 @@ type KeresReplayProps = {
 };
 
 export function KeresReplay({ variant = "full" }: KeresReplayProps) {
+  const flagship = variant === "flagship";
+  const player = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(!flagship);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const manual = flagship && reducedMotion;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncPreference = () => {
       setReducedMotion(media.matches);
       if (media.matches) {
-        setPhase(phases.length - 1);
+        if (!flagship) setPhase(phases.length - 1);
         setPlaying(false);
       }
     };
@@ -44,25 +47,50 @@ export function KeresReplay({ variant = "full" }: KeresReplayProps) {
     syncPreference();
     media.addEventListener("change", syncPreference);
     return () => media.removeEventListener("change", syncPreference);
-  }, []);
+  }, [flagship]);
+
+  // The hero link is a native fragment link. Wait for its scroll to reach
+  // the diagram before running the sequence, including on repeat visits.
+  useEffect(() => {
+    const target = player.current;
+    if (!flagship || !target) return;
+    const link = document.getElementById("view-keres-replay");
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.35) return;
+      observer.disconnect();
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setPlaying(true);
+      }
+    }, { threshold: 0.35 });
+    const start = (event: MouseEvent) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      setPlaying(false);
+      setPhase(0);
+      observer.disconnect();
+      observer.observe(target);
+    };
+    link?.addEventListener("click", start);
+    return () => {
+      observer.disconnect();
+      link?.removeEventListener("click", start);
+    };
+  }, [flagship]);
 
   useEffect(() => {
     if (!playing || reducedMotion) {
       return;
     }
 
-    const timer = window.setInterval(() => {
-      setPhase((current) => {
-        if (current >= phases.length - 1) {
-          setPlaying(false);
-          return current;
-        }
-        return current + 1;
-      });
+    const timer = window.setTimeout(() => {
+      // The case-study and panel variants retain their final-frame hold.
+      if (phase === phases.length - 1 || (flagship && phase === phases.length - 2)) {
+        setPlaying(false);
+      }
+      setPhase(Math.min(phase + 1, phases.length - 1));
     }, 760);
 
-    return () => window.clearInterval(timer);
-  }, [playing, reducedMotion]);
+    return () => window.clearTimeout(timer);
+  }, [flagship, phase, playing, reducedMotion]);
 
   const replay = () => {
     setPhase(0);
@@ -71,17 +99,20 @@ export function KeresReplay({ variant = "full" }: KeresReplayProps) {
 
   return (
     <section
-      aria-label="Abstract KERES simulation trace"
+      ref={player}
+      id={flagship ? "keres-replay" : undefined}
+      tabIndex={flagship ? -1 : undefined}
+      aria-label={flagship ? "KERES illustrative simulation sequence" : "Abstract KERES simulation trace"}
       className={`keres-replay keres-replay--${variant}`}
     >
       <div className="keres-replay__header">
-        <span>Replay view</span>
-        <span>{playing ? "trace running" : "trace held"}</span>
+        <span>{flagship ? "KERES · Illustrative sequence" : "Replay view"}</span>
+        <span>{manual ? "Manual" : playing ? "trace running" : "trace held"}</span>
       </div>
 
       <div className="keres-replay__stage">
         <div className="keres-replay__readout">
-          <span>Abstract scenario</span>
+          <span>{flagship ? "Phase" : "Abstract scenario"}</span>
           <strong>{String(phase + 1).padStart(2, "0")} / {String(phases.length).padStart(2, "0")}</strong>
           <span>{phases[phase]}</span>
         </div>
@@ -149,22 +180,27 @@ export function KeresReplay({ variant = "full" }: KeresReplayProps) {
         <button
           aria-label="Play simulation trace"
           disabled={reducedMotion}
-          onClick={() => setPlaying(true)}
+          onClick={() => {
+            if (flagship && phase === phases.length - 1) setPhase(0);
+            setPlaying(true);
+          }}
           type="button"
         >
           <Play aria-hidden="true" />
           Play
         </button>
-        <button aria-label="Pause simulation trace" onClick={() => setPlaying(false)} type="button">
+        <button aria-label="Pause simulation trace" disabled={manual} onClick={() => setPlaying(false)} type="button">
           <Pause aria-hidden="true" />
           Pause
         </button>
-        <button aria-label="Replay simulation trace" onClick={replay} type="button">
+        <button aria-label={manual ? "Reset simulation trace" : "Replay simulation trace"} onClick={replay} type="button">
           <RotateCcw aria-hidden="true" />
-          Replay
+          {manual ? "Reset" : "Replay"}
         </button>
-        <p aria-live="polite">
-          {reducedMotion ? "Reduced motion: final state shown." : `Current phase: ${phases[phase]}.`}
+        <p aria-live={flagship && playing ? "off" : "polite"} aria-atomic="true">
+          {flagship
+            ? `${manual ? "Manual · " : ""}Phase ${phase + 1} of ${phases.length} · ${phases[phase]}`
+            : reducedMotion ? "Reduced motion: final state shown." : `Current phase: ${phases[phase]}.`}
         </p>
       </div>
     </section>

@@ -1,0 +1,26 @@
+{
+  "portrait": {
+    "source": "personal/brian-li-portrait-square.jpg",
+    "widths": [108, 216, 324],
+    "ratio": [1, 1],
+    "sizes": "(max-width: 960px) 80px, 108px"
+  },
+  "rebalance": {
+    "source": "case-studies/rebalance/board-components-overview.jpg",
+    "widths": [96, 192, 288, 400, 640],
+    "ratio": [4, 3],
+    "sizes": "(max-width: 600px) calc(26vw - 10px), (max-width: 960px) 28vw, (max-height: 800px) 156px, 200px"
+  },
+  "basys3": {
+    "source": "case-studies/flip-that-digit/basys3-board.jpg",
+    "widths": [96, 192, 288, 400, 640],
+    "ratio": [4, 3],
+    "sizes": "(max-width: 600px) calc(26vw - 10px), (max-width: 960px) 28vw, (max-height: 800px) 156px, 200px"
+  },
+  "community": {
+    "source": "personal/techsavvyteens-helping-people.jpg",
+    "widths": [400, 640, 800, 1088],
+    "ratio": [4, 3],
+    "sizes": "(max-width: 600px) calc(100vw - 40px), 544px"
+  }
+}

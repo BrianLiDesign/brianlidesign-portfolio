@@ -1,0 +1,66 @@
+# Browser tests
+
+Two Playwright suites check the rendered static export: visual regression and accessibility. They run locally against `out/`, served by [scripts/serve-out.mjs](../scripts/serve-out.mjs) the way the production host serves it. They are not part of `npm run preflight` or CI, because screenshots depend on the operating system's font rendering.
+
+```bash
+npm run build          # both suites test out/
+npm run test:a11y      # accessibility checks
+npm run test:visual    # compare against approved screenshots
+npm run test:browser   # both
+```
+
+Failures write diffs, traces and a report to `test-results/` and `playwright-report/` (both git-ignored). Open the report with `npx playwright show-report`.
+
+## Environment
+
+| Setting | Value |
+| --- | --- |
+| Runner | `@playwright/test` (see package.json) |
+| Browser | Installed Google Chrome (`channel: "chrome"`). No Playwright browser download is needed. Override with `PW_CHANNEL=msedge` or another installed channel. |
+| Viewports | Laptop 1280 × 720, mobile 390 × 844, short 320 × 568 |
+| Device pixel ratio | 1 |
+| Color scheme, locale, time zone | light, en-US, America/Los_Angeles |
+| Server | `node scripts/serve-out.mjs 4321` (set `PW_PORT` to change) |
+
+Approved baselines live in `tests/browser/__screenshots__/<platform>/`. Playwright picks the folder from `process.platform`, so Linux, macOS and Windows each keep their own set. The first run on a new platform has no baselines and reports each capture as missing: run `npm run test:visual:update`, review every PNG it writes, and commit the set. No set is committed yet.
+
+## Visual regression
+
+`tests/browser/visual.pw.ts` captures:
+
+- Homepage: laptop first screen and full page, mobile first screen and full page, the 320 × 568 replay view reached through **View replay**
+- States: the debug note, the open mobile menu, and the manual replay (reduced motion, intercept phase selected)
+- Smoke coverage of every other route: laptop full page and mobile first screen, including the 404 page
+
+Each capture is made in a repeatable state. Timers are frozen before the page loads, so the KERES replay and interval-driven demos can't advance. CSS animations are disabled. Fonts and images finish loading first, and lazy images are switched to eager. The Vercel analytics scripts are stubbed because the static server has no `/_vercel` routes. The production build is used, so the development `N` badge never appears.
+
+**Tolerance:** a pixel counts as changed above a 0.02 color difference (`threshold`), and a capture fails when more than 0.002% of its pixels change (`maxDiffPixelRatio: 0.00002`). Same-machine reruns produce identical pixels. The looser defaults (0.2 / 0.05%) missed a real accent-color change, so don't relax these without re-running the failure check below.
+
+**Updating baselines:** only after looking at the diff.
+
+1. Run `npm run test:visual` and open the report. Each failure shows expected, actual and diff images.
+2. If every change is intended, run `npm run test:visual:update`, or `npx playwright test --project=visual -g "<test name>" --update-snapshots` for one test.
+3. Commit the changed PNGs with the change that caused them, and say why in the commit message.
+
+**Failure check:** to confirm the suite still detects changes, edit one token in a throwaway copy (for example `--color-accent` in `src/styles/tokens.css`), build, run `npm run test:visual`, and expect failures. Revert, rebuild, and confirm a clean run. The last check (2026-12-19) changed the accent from `#00646b` to `#0a5c62`: four homepage tests failed, and the clean rerun passed all 28.
+
+## Accessibility
+
+`tests/browser/a11y.pw.ts` runs axe-core with the WCAG 2.0, 2.1 and 2.2 A/AA rule tags, and scripts the interactions axe can't see:
+
+| Check | Automated |
+| --- | --- |
+| Axe scan: desktop, 320px, open menu, reduced-motion replay | Yes |
+| No horizontal scroll at 320px | Yes |
+| Menu: Enter opens, Tab stays inside, Escape closes, focus returns to the button | Yes |
+| Skip link is the first tab stop and moves focus to main content | Yes |
+| Visible focus indicator on a project row, View replay and the debug link | Yes |
+| Interactive targets at least 24 × 24 px (WCAG 2.5.8) at 1280 and 320 | Yes |
+| Reduced motion: replay is manual, phases select by keyboard, Reset returns to formation and announces it | Yes |
+| Motion on: View replay runs the sequence to the event-record hold | Yes |
+
+Failures print each rule, its impact, a help link, and up to five failing elements.
+
+The suite waits for load-in fades to finish before scanning, because measuring mid-fade reports false contrast failures.
+
+**Not automated (manual review):** screen reader output and reading order, 200% and 400% zoom and text spacing, Windows High Contrast, touch behavior on a real device, the quality of alternative text, and whether the copy itself is clear. Automated checks find only a subset of WCAG failures.

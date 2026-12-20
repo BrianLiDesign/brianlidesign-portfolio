@@ -34,6 +34,27 @@ build to verify local links, static asset references, and same-page anchors,
 and `npm run check:observability` to confirm Speed Insights and Web Analytics
 scripts are present in `out/`.
 
+## Browser checks
+
+```bash
+npm run build
+npm run test:a11y      # axe WCAG 2.2 A/AA scans plus keyboard, menu, focus and reduced-motion checks
+npm run test:visual    # compare screenshots with the approved baselines
+npm run test:visual:update   # only after reviewing the diffs
+```
+
+Both suites run Playwright against the static export with your installed Google
+Chrome, and stay out of `preflight` and CI because screenshots depend on the
+operating system. Baselines are stored per platform. See
+[docs/browser-tests.md](docs/browser-tests.md) for viewports, tolerances, the
+baseline update procedure and what still needs manual review.
+
+## Design reference
+
+Run `npm run dev` and open `http://localhost:3000/design-reference` to see the
+real tokens and homepage components in one place. The route exists only in
+development and is never exported.
+
 ## Deployment
 
 GitHub Actions builds the site and deploys `out/` to GitHub Pages via `.github/workflows/deploy.yml`.
@@ -76,23 +97,58 @@ src/app/            App Router pages
 src/components/     Reusable UI, sections, visuals, and interactive modules
 src/content/        Editable project, Debug Log, writing, and site copy
 src/lib/            Routes, metadata, and pure logic
-src/styles/         Global CSS and design tokens
+src/styles/         Design tokens, global CSS and the homepage folio theme
+tests/browser/      Playwright accessibility and visual regression suites
 docs/               Architecture, content, Figma, and roadmap notes
 ```
 
 ## Editing Content
 
-- Homepage/nav/footer copy: `src/content/site.ts`
+- Homepage/nav/footer copy and the homepage project index (`proofChips`): `src/content/site.ts`
+- Homepage image candidates: `src/content/portfolio-images.json`
 - Case studies: `src/content/projects.ts`
 - KERES case-study evidence and public-claim boundaries: `src/content/keres.ts`
 - Debug Log entries: `src/content/debug-log.ts`
 - Writing entries: `src/content/writing.ts`
 - Resume highlights: `src/content/resume-highlights.ts`
 
-## Design Baseline
+## Homepage design
 
-The current homepage follows the Figma prototype structure:
+The homepage is a pilot of the folio design system, documented in
+[docs/portfolio-design-system.md](docs/portfolio-design-system.md). Current order:
 
-`Hero → What I Build → Signal Ribbon → KERES Flagship → How I Work → Hawaii/Community Bridge → Case Studies → Debug Log → Footer`.
+`Hero with project index → KERES flagship → Community bridge → How I work → Debug note → Contact → Footer`
+
+Other routes keep the lab-notebook treatment until they are restyled one at a
+time ([ADR-0004](docs/adr/0004-page-themes-over-one-foundation.md)).
+
+### Adding a homepage project
+
+1. Add an entry to `proofChips` in `src/content/site.ts`: title, category, a
+   one-sentence proof, `href` (must end in the case-study slug for analytics) and
+   an image key.
+2. For a photo, add the key to `src/content/portfolio-images.json` with its
+   source under `public/assets/images/`, widths, aspect ratio and `sizes`, then
+   regenerate the images.
+3. Check the row on `/design-reference`, then run `npm run test:a11y` and
+   `npm run test:visual`, and update the baselines once the diff looks right.
+
+### Regenerating homepage images
+
+```bash
+node scripts/generate-home-images.mjs
+```
+
+Reads `src/content/portfolio-images.json` and writes WebP candidates to
+`public/assets/images/home/`. Originals are left untouched. Requires `sharp`,
+which `npm install` provides.
+
+### Design review workflow
+
+1. Make the change and review it on `/design-reference` and the real route.
+2. `npm run preflight`.
+3. `npm run test:a11y` and `npm run test:visual`; open the report for any diff.
+4. Accept intended visual changes with `npm run test:visual:update` and record
+   evidence in [design-qa.md](design-qa.md).
 
 The design should stay light, technical, candid, and grounded in real engineering evidence.
