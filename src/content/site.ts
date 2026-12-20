@@ -87,10 +87,12 @@ export const communityBridge = {
 export const sourceCodeUrl =
   "https://github.com/BrianLiDesign/brianlidesign-portfolio" as const;
 
+export const contactEmailHref = "mailto:brian.li.social@gmail.com";
+
 export const footerLinks = [
   {
     label: "Email",
-    href: "mailto:brian.li.social@gmail.com",
+    href: contactEmailHref,
     icon: "/assets/images/icons/email.svg",
   },
   {

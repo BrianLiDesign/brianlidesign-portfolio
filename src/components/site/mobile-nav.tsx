@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import { SiteLink } from "@/components/ui/site-link";
-import { footerLinks, navItems } from "@/content/site";
+import { contactEmailHref, footerLinks, navItems } from "@/content/site";
 import { trackNavClick } from "@/lib/analytics-events";
-import { siteHref } from "@/lib/routes";
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -56,6 +56,13 @@ export function MobileNav() {
 
   return (
     <div className="mobile-nav">
+      <TrackedAnchor
+        analytics={{ kind: "contact", channel: "Email", location: "mobile_header" }}
+        className="site-header__link"
+        href={contactEmailHref}
+      >
+        Email
+      </TrackedAnchor>
       <button
         aria-controls="mobile-navigation-panel"
         aria-expanded={open}
@@ -84,7 +91,7 @@ export function MobileNav() {
               className={`mobile-nav__link${
                 isActivePath(pathname, item.href) ? " mobile-nav__link--active" : ""
               }`}
-              href={siteHref(pathname, item.href)}
+              href={item.href}
               key={item.href}
               onClick={() => {
                 trackNavClick(item.label, "mobile");

@@ -2,9 +2,10 @@
 
 import { Download } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import { SiteLink } from "@/components/ui/site-link";
-import { navItems } from "@/content/site";
-import { routes, siteHref } from "@/lib/routes";
+import { contactEmailHref, navItems } from "@/content/site";
+import { routes } from "@/lib/routes";
 import { MobileNav } from "./mobile-nav";
 
 function isActivePath(pathname: string, href: string) {
@@ -37,7 +38,7 @@ export function SiteHeader() {
             className={`site-header__link${
               isActivePath(pathname, item.href) ? " site-header__link--active" : ""
             }`}
-            href={siteHref(pathname, item.href)}
+            href={item.href}
             key={item.href}
           >
             {item.label}
@@ -46,6 +47,13 @@ export function SiteHeader() {
             ) : null}
           </SiteLink>
         ))}
+        <TrackedAnchor
+          analytics={{ kind: "contact", channel: "Email", location: "header" }}
+          className="site-header__link"
+          href={contactEmailHref}
+        >
+          Email
+        </TrackedAnchor>
       </nav>
       <MobileNav />
     </header>

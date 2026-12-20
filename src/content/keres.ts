@@ -4,7 +4,7 @@ export const keresProject = {
   role: "Systems Engineer Intern",
   period: "Summer 2026",
   thesis:
-    "I helped turn a broad swarm concept into a configurable simulation platform engineers could test, measure, and replay.",
+    "I helped integrate PX4 control and compare coordination strategies using matched random seeds and recorded events.",
   summary: [
     {
       label: "Contribution",
@@ -20,7 +20,7 @@ export const keresProject = {
     },
     {
       label: "Outcome",
-      value: "7 strategies, 6 formations, 417 passing tests",
+      value: "7 strategies, 6 formations, 417 local tests passed on the merged integration tree",
     },
   ],
   scope: {
@@ -72,7 +72,7 @@ export const keresProject = {
     { value: "7", label: "Coordination strategies" },
     { value: "6", label: "Formation families" },
     { value: "126", label: "Baseline experiment combinations" },
-    { value: "417", label: "Passing tests on merged integration" },
+    { value: "417", label: "Local tests passed on the merged integration tree" },
   ],
   formations: [
     { id: "dome", label: "Dome" },

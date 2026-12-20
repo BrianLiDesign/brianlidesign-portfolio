@@ -218,7 +218,7 @@ function ProjectArtifact({ slug }: ProjectArtifactProps) {
             />
           ))}
         </div>
-        <p>RAW pressure / 20 Hz stream / 4 FSR sensors</p>
+        <p>RAW pressure / Web Serial / 4 FSR sensors</p>
       </div>
     );
   }
@@ -299,17 +299,12 @@ export function CaseStudyGrid({
     <section className="case-studies-section" id="case-studies">
       <div className="section-heading">
         <div>
-          <p className="section-label">Case files</p>
-          <h2>Artifacts over abstractions.</h2>
+          <h1>Case studies</h1>
         </div>
         <div className="section-heading__copy">
           <p>
-            Preview cards show what was built, what kind of evidence exists, and
-            why the work matters.
-          </p>
-          <p className="section-heading__credibility">
-            Evidence is shown as project facts, roles, artifacts, and process
-            notes - not invented impact numbers.
+            Browse by discipline to see my role, technical decisions, and
+            evidence from each project.
           </p>
         </div>
       </div>

@@ -84,6 +84,16 @@
   margin-top: var(--space-gap);
 }
 
+.folio-replay-link {
+  align-items: center;
+  color: var(--color-accent);
+  display: inline-flex;
+  font: 500 0.875rem/1.4 var(--font-mono);
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .portfolio .button {
   min-height: 44px;
   padding: 0.75rem 1rem;

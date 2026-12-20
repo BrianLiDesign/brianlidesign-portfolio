@@ -6,7 +6,7 @@ This site is a Next.js App Router application exported as static HTML for GitHub
 
 - `next.config.ts` uses `output: "export"` so `npm run build` emits the deployable site into `out/`.
 - The site does not use API routes, server actions, middleware, or other server-only Next.js features.
-- Static files live under `public/` and are referenced by root-relative URLs such as `/assets/documents/Brian_Li_Resume.pdf`.
+- Static files live under `public/` and are referenced by root-relative URLs such as `/assets/documents/Brian_Li_Portfolio_Resume.pdf`.
 
 ## Source Layout
 

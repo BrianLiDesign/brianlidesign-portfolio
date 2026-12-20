@@ -137,7 +137,7 @@ function ReBalanceEvidence() {
         </article>
       </div>
       <div className="implementation-detail-grid">
-        {["Sensor sampling around 20 Hz", "Newline-delimited Web Serial parsing", "Per-side baseline calibration", "Dead-zone threshold", "UI smoothing through zone labels", "Invalid frame and idle-state handling"].map((detail) => (
+        {["Four force-sensitive resistors", "Newline-delimited Web Serial parsing", "Per-side baseline calibration", "Dead-zone threshold", "UI smoothing through zone labels", "Invalid frame and idle-state handling"].map((detail) => (
           <span key={detail}>{detail}</span>
         ))}
       </div>
@@ -359,6 +359,9 @@ export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
           <p className="section-label">{study.label}</p>
           <h1>{study.title}</h1>
           <p className="case-study-hero__thesis">{study.thesis}</p>
+          <p className="case-study-hero__contribution">
+            <strong>My contribution</strong> {study.ownership.summary}
+          </p>
           {study.summary.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -378,20 +381,16 @@ export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
               </ButtonLink>
             ) : null}
             <ButtonLink href={routes.resumePdf} variant="quiet">
-              Resume context
+              Download resume
             </ButtonLink>
           </div>
-          <p className="case-study-resume-note">
-            This project appears under Projects on my resume.
-          </p>
         </div>
         <div className="case-study-hero__media">
           <MediaFrame media={study.heroMedia} priority />
         </div>
         <aside className="case-study-fact-panel">
           <div className="case-study-ownership">
-            <p className="section-label">What I owned</p>
-            <p>{study.ownership.summary}</p>
+            <p className="section-label">Contribution details</p>
             <ul>
               {study.ownership.items.map((item) => (
                 <li key={item}>{item}</li>

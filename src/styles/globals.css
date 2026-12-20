@@ -133,10 +133,10 @@ input {
 }
 
 .site-header__link:hover {
-  color: var(--color-teal);
+  color: var(--color-teal-dark);
 }
 
-.site-header__link:last-child,
+.site-header__nav .site-header__link[href$=".pdf"],
 .button,
 .mobile-nav__button {
   align-items: center;
@@ -150,7 +150,7 @@ input {
     border-color 300ms;
 }
 
-.site-header__link:last-child:hover,
+.site-header__nav .site-header__link[href$=".pdf"]:hover,
 .button:hover {
   background: var(--color-black);
   color: var(--color-white);
@@ -2271,7 +2271,8 @@ body:has(.keres-page) .site-header {
 }
 
 h2,
-.content-page h1 {
+.content-page h1,
+.case-studies-section h1 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.5vw, 3.2rem);
   letter-spacing: 0;
@@ -3719,6 +3720,16 @@ input[type="range"] {
   padding-left: 1rem;
 }
 
+.case-study-hero__contribution {
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 1rem;
+}
+
+.case-study-hero__contribution strong {
+  color: var(--color-ink);
+  display: block;
+}
+
 .case-study-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -3757,13 +3768,6 @@ input[type="range"] {
   gap: 0.85rem;
   margin-bottom: 1.3rem;
   padding-bottom: 1.3rem;
-}
-
-.case-study-ownership p:not(.section-label) {
-  color: var(--color-ink);
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin: 0;
 }
 
 .case-study-ownership ul {
@@ -5480,8 +5484,7 @@ main {
 }
 
 .case-study-card__maturity,
-.case-study-card__cta,
-.case-study-resume-note {
+.case-study-card__cta {
   color: var(--color-teal) !important;
   font-family: var(--font-mono);
   font-size: 0.68rem !important;
@@ -6141,7 +6144,9 @@ main {
   }
 
   .mobile-nav {
-    display: block;
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
   }
 
   .site-header:has(~ main .hero-section) .brand__text {

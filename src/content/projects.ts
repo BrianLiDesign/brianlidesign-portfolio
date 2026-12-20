@@ -29,7 +29,7 @@ export const projects: Project[] = [
     summary:
       "A simulation-first multi-drone research platform connecting coordination, PX4 control, experiment records, event accounting, and replay.",
     role: "Systems Engineer Intern",
-    evidence: "7 strategies, 6 formations, reproducible run records, 417 passing tests",
+    evidence: "7 strategies, 6 formations, reproducible run records, 417 local tests passed on the merged integration tree",
     note: "turned a broad swarm concept into software engineers could configure, measure, and inspect",
     tags: ["Python", "PX4", "Isaac Sim", "Pegasus", "MAVLink"],
     categories: ["Systems", "Embedded"],

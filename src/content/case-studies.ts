@@ -99,10 +99,10 @@ export const caseStudies: Record<string, CaseStudy> = {
       "ReBalance is a rehabilitation feedback prototype built around force-sensing resistors, Web Serial data, calibration, and a live dashboard. The system reads left/right pressure from a physical board and turns that stream into a stable balance score.",
       "The product constraint was human: if the cue flickers every time the user makes a tiny correction, the interface trains them to chase noise. The software had to preserve the raw signal for debugging while presenting a calmer correction cue.",
     ],
-    proofPoints: ["2nd place CPES Hackathon", "$74 Arduino rehab prototype", "~20 Hz Web Serial pipeline"],
+    proofPoints: ["2nd place CPES Hackathon", "Arduino rehab prototype", "Web Serial pressure feedback"],
     ownership: {
       summary:
-        "Co-owned the prototype with Joshua Naim; owned the portfolio case-study framing around low-cost rehab feedback, calibration, and readable signal transformation.",
+        "I co-built the Arduino and Web Serial feedback prototype with Joshua Naim and documented how calibration turns noisy readings into a steadier cue.",
       items: [
         "Co-owned the Arduino/Web Serial feedback path and demo-ready rehabilitation prototype.",
         "Owned the calibration and score explanation used in the case study.",
@@ -310,7 +310,7 @@ const avgRight = average(samples.map((sample) => sample.right));`,
     ],
     ownership: {
       summary:
-        "Co-founded the product with Joshua Naim; owned major trust, verification, data-foundation, and repo-quality work while keeping team-shared product and UI work clearly separated.",
+        "I co-founded Spontus with Joshua Naim and led the account verification work, from eligibility checks to profile and status updates. We shared product and UI work.",
       items: [
         "Owned domain documentation and MVP slicing that turned a marketplace idea into Teams, Sponsors, Listings, Applications, Deals, Deliverables, Proof, and Contacts.",
         "Owned the merged auth and verification system in PR #12, including email validation, profile completion, status transitions, tests, and Supabase data access.",
@@ -538,7 +538,7 @@ ALTER TABLE sponsors ENABLE ROW LEVEL SECURITY;`,
     proofPoints: ["SystemVerilog + Assembly", "Basys3 deployment", "release-edge input handling"],
     ownership: {
       summary:
-        "Co-engineered with Joshua Naim. Repo headers identify several shared modules, with branch-address generation credited to Brian.",
+        "I built the game with Joshua Naim and implemented branch-address generation. We shared the game loop, display, and board integration.",
       items: [
         "Co-owned the Assembly game loop, switch validation, display packing, and deployment flow.",
         "Co-owned the debouncer, control path, register file, and OTTER integration modules.",
@@ -732,13 +732,13 @@ end`,
       "Operation Surf is a nonprofit operations platform for coordinating programs, shifts, volunteer profiles, and signups. The case study is not just about CRUD; it is about shaping data flows so staff and volunteers see the right information at the right time.",
       "The strongest backend work lives in the API boundaries: filtering private program data, enriching signup responses with shift/program details, trimming admin-only fields, and validating inputs that have real operational meaning.",
     ],
-    proofPoints: ["600 volunteers", "55% data-fetching complexity reduction", "access-aware CRUD"],
+    proofPoints: ["Volunteer shift signups", "Enriched signup responses", "Access-aware API behavior"],
     ownership: {
       summary:
-        "Contributed backend/API workflow work for Hack4Impact Cal Poly's Operation Surf project, with emphasis on access-aware data flows and coordination-shaped payloads.",
+        "I contributed shift and signup API work for Hack4Impact Cal Poly, including returning shift and program context in signup responses and keeping private data out of public responses.",
       items: [
         "Contributed access-aware CRUD and permission-aware API behavior.",
-        "Contributed data-fetching simplification that reduced frontend coordination complexity by 55%.",
+        "Helped simplify frontend data fetching by returning related shift and program context together.",
         "Contributed volunteer/program/signup workflow modeling without exposing private volunteer data.",
       ],
     },
@@ -856,7 +856,7 @@ end`,
         proof: [
           "Signup routes collect shift IDs, then fetch matching day documents.",
           "Program records are indexed by programId before response construction.",
-          "The response includes shift timing and program title/location context together, reducing data-fetching complexity by 55%.",
+          "The response returns shift timing and program title and location together.",
         ],
         links: [
           {
@@ -963,7 +963,7 @@ return signups.map((signup) => ({
     proofPoints: ["VS Code extension demo", "Zod-validated AI outputs", "local adaptive engine"],
     ownership: {
       summary:
-        "Contributed the learning-state side of the extension: adaptive engine, gamification, contracts, MCP/doc enrichment, and host/webview integration points.",
+        "I helped build the extension’s grading, adaptive difficulty, and progress tracking, plus the data contracts that connect the extension and its interface.",
       items: [
         "Contributed deterministic grading, adaptive difficulty, XP, levels, and streak logic.",
         "Contributed Zod contracts around AI outputs and host/webview messages.",

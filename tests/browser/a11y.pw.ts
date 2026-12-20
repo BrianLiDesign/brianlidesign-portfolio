@@ -97,6 +97,22 @@ test("skip link is first and moves focus to main content", async ({ page }) => {
   await expect(page.locator("#main-content")).toBeFocused();
 });
 
+test("short mobile viewport offers projects, email, and the portfolio resume", async ({ page }) => {
+  await page.setViewportSize(viewports.short);
+  await open(page);
+  const email = page.getByRole("banner").getByRole("link", { name: "Email" });
+  const resume = page.getByRole("main").getByRole("link", { name: "Download resume" });
+  const projects = page.getByRole("main").getByRole("link", { name: "Case studies", exact: true });
+  await expect(email).toBeInViewport();
+  await expect(email).toHaveAttribute("href", /^mailto:/);
+  await expect(resume).toBeInViewport();
+  await expect(resume).toHaveAttribute("href", "/assets/documents/Brian_Li_Portfolio_Resume.pdf");
+  await expect(projects).toBeInViewport();
+  await projects.click();
+  await expect(page).toHaveURL(/\/case-studies$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Case studies" })).toBeVisible();
+});
+
 test("keyboard focus is visible on project rows and actions", async ({ page }) => {
   await page.setViewportSize(viewports.laptop);
   await open(page);

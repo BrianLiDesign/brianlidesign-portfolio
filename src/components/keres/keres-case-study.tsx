@@ -23,7 +23,7 @@ export function KeresCaseStudy() {
               Explore the system
             </ButtonLink>
             <ButtonLink href={routes.resumePdf} variant="quiet">
-              Resume context
+              Download resume
             </ButtonLink>
           </div>
           <dl className="keres-hero__status">
