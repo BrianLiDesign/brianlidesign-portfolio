@@ -1,4 +1,4 @@
-import { routes } from "@/lib/routes";
+import { routes } from "../lib/routes";
 
 export type CaseStudyDetail = {
   label: string;
@@ -1182,5 +1182,3 @@ return handleGuardrails(validated);`,
       "Vybe Tutor shows the kind of AI engineering I want to demonstrate: use the model where it is strong, but put contracts, deterministic state, and user trust around it.",
   },
 };
-
-export const getCaseStudy = (slug: keyof typeof caseStudies) => caseStudies[slug];

@@ -6,6 +6,8 @@ Most site content should be edited in `src/content/`.
 
 Edit `src/content/projects.ts` for the index card model. Detailed shared case-study content lives in `src/content/case-studies.ts`; KERES uses the custom, privacy-bounded model in `src/content/keres.ts`.
 
+Register each detail page in `src/content/case-study-registry.ts`. The registry drives the static case-study routes, their metadata and the sitemap. Shared pages use the hero image for social previews by default. Spontus omits a preview image, and KERES and Vybe Tutor specify their own.
+
 Each project has:
 
 - `slug`

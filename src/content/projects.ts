@@ -1,4 +1,4 @@
-import { routes } from "@/lib/routes";
+import { routes } from "../lib/routes";
 
 export type Project = {
   slug: string;

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { caseStudyRegistry } from "@/content/case-study-registry";
 import { routes } from "@/lib/routes";
 import { siteMetadata } from "@/lib/metadata";
 
@@ -9,12 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteMetadata.url}${routes.home}` },
     { url: `${siteMetadata.url}${routes.about}` },
     { url: `${siteMetadata.url}${routes.caseStudies}` },
-    { url: `${siteMetadata.url}${routes.keres}` },
-    { url: `${siteMetadata.url}${routes.rebalance}` },
-    { url: `${siteMetadata.url}${routes.spontus}` },
-    { url: `${siteMetadata.url}${routes.flipThatDigit}` },
-    { url: `${siteMetadata.url}${routes.operationSurf}` },
-    { url: `${siteMetadata.url}${routes.vybeTutor}` },
+    ...caseStudyRegistry.map(({ path }) => ({ url: `${siteMetadata.url}${path}` })),
     { url: `${siteMetadata.url}${routes.debugLog}` },
     { url: `${siteMetadata.url}${routes.writing}` },
   ];
