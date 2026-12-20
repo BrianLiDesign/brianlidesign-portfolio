@@ -37,7 +37,7 @@ Small mono labels on paper use `--color-teal-dark`, not `--color-teal`: teal mea
 - [ProofChips](../src/components/sections/proof-chips.tsx) maps the selected projects from [site content](../src/content/site.ts). The KERES ring is a schematic illustration; the interactive replay below it is an abstract simulation.
 - [ProjectRow](../src/components/ui/project-row.tsx) is one link with one tab stop. Pass a decorative image or SVG as children, a concise category, the project title, and a plain-language summary. The href must end in the case-study slug, because analytics reads it.
 - [PortfolioImage](../src/components/ui/portfolio-image.tsx) renders responsive WebP candidates listed in [portfolio-images.json](../src/content/portfolio-images.json).
-- [FlagshipKeres](../src/components/sections/flagship-keres.tsx) pairs an engineering question with the problem, role, boundary and evidence, plus the replay controls. The replay waits at formation until **View replay** or scrolling activates it.
+- [FlagshipKeres](../src/components/sections/flagship-keres.tsx) pairs an engineering question with the problem, role, boundary and evidence, plus the replay controls. Scrolling alone leaves the replay at formation. **View replay** starts the sequence when the diagram comes into view. Use **Play** directly on the diagram or select a phase manually with reduced motion.
 - [CommunityBridge](../src/components/sections/community-bridge.tsx) pairs a personal account with a captioned photograph. Use meaningful alternative text here.
 - [DebugLogTeaser](../src/components/sections/debug-log-teaser.tsx) shows one Failure / Decision / Test entry and links to the full debug-log entry.
 
@@ -57,6 +57,6 @@ Small mono labels on paper use `--color-teal-dark`, not `--color-teal`: teal mea
 
 At 960px and below, the introduction and story stack. At 600px and below, row descriptions span the full width. Check long project names at 320px (the reference page has a long-title row). Tab into each row to see the focus outline and underline, then press Enter to open its case study. Hover uses the same title emphasis. Check the phase buttons with reduced motion on and off. The automated suites cover most of this (see [browser tests](browser-tests.md)); the manual list there covers the rest.
 
-## Removed in P3
+## P3 cleanup history
 
-The pre-pilot homepage modules (What I Build, Signal Ribbon, the evidence-trace and ocean-line motifs, and the rotating hero animation panel with its two animations and content file) and about 950 lines of their CSS were removed after tracing imports and selectors. The visual suite showed no pixel change on any route.
+P3 removed What I Build, Signal Ribbon, the evidence-trace and ocean-line motifs, and the rotating hero animation panel with its two animations and content file. The original Linux comparison covered the removal of their styles as well. The Windows stabilization build includes the restored global styles and keeps the dark-teal mobile navigation label and contact hover color.

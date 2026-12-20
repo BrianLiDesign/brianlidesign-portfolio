@@ -86,7 +86,7 @@ export default function DesignReferencePage() {
           <h2 id="ref-actions">Buttons, links, focus and hover</h2>
           <p className={styles.note}>
             Press Tab to step through these and check the focus outline. Hover each for the color change.
-            Hover and focus can&apos;t be forced in markup, so they are checked live here and by the accessibility suite.
+            The homepage accessibility suite checks keyboard focus. Check hover colors manually here.
           </p>
           <div className={styles.row}>
             <ButtonLink href="#ref-actions" variant="primary">Primary link</ButtonLink>
@@ -121,7 +121,7 @@ export default function DesignReferencePage() {
         <section className={styles.section} aria-labelledby="ref-replay">
           <h2 id="ref-replay">Evidence and replay states</h2>
           <p className={styles.note}>
-            Flagship: waits at formation until View replay or scrolling activates it. Turn on reduced motion in
+            Use Play here. On the homepage, View replay starts the sequence once the diagram is visible. Turn on reduced motion in
             DevTools (Rendering → Emulate CSS prefers-reduced-motion) to check manual mode and Reset. The two
             smaller variants below are the case-study and panel versions.
           </p>

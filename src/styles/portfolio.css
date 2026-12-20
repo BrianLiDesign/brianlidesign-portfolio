@@ -10,7 +10,7 @@
   color: var(--color-accent);
   margin: 0;
   letter-spacing: 0.055em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .portfolio :is(.folio-heading a, .folio-story a) {

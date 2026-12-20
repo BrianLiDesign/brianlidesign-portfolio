@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openStable, settle, viewports } from "./helpers";
+import { openStable, paintImages, settle, viewports } from "./helpers";
 
 // Approved baselines live in tests/browser/__screenshots__/<platform>/.
 // Update them only after reviewing a diff: npm run test:visual:update
@@ -9,6 +9,7 @@ test.describe("homepage", () => {
     await page.setViewportSize(viewports.laptop);
     await openStable(page, "/");
     await expect(page).toHaveScreenshot("home-laptop-first-screen.png");
+    await paintImages(page);
     await expect(page).toHaveScreenshot("home-laptop-full.png", { fullPage: true });
   });
 
@@ -16,6 +17,7 @@ test.describe("homepage", () => {
     await page.setViewportSize(viewports.mobile);
     await openStable(page, "/");
     await expect(page).toHaveScreenshot("home-mobile-first-screen.png");
+    await paintImages(page);
     await expect(page).toHaveScreenshot("home-mobile-full.png", { fullPage: true });
   });
 
@@ -65,9 +67,12 @@ test.describe("other routes", () => {
   for (const route of otherRoutes) {
     const name = route.replaceAll("/", "-").replace(/^-/, "");
     test(`${route} laptop`, async ({ page }) => {
+      // Large galleries need time for two consecutive full-page paints on Windows.
+      test.setTimeout(60_000);
       await page.setViewportSize(viewports.laptop);
       await openStable(page, route);
-      await expect(page).toHaveScreenshot(`route-${name}-laptop-full.png`, { fullPage: true });
+      await paintImages(page);
+      await expect(page).toHaveScreenshot(`route-${name}-laptop-full.png`, { fullPage: true, timeout: 30_000 });
     });
     test(`${route} mobile`, async ({ page }) => {
       await page.setViewportSize(viewports.mobile);

@@ -22,7 +22,7 @@ Failures write diffs, traces and a report to `test-results/` and `playwright-rep
 | Color scheme, locale, time zone | light, en-US, America/Los_Angeles |
 | Server | `node scripts/serve-out.mjs 4321` (set `PW_PORT` to change) |
 
-Approved baselines live in `tests/browser/__screenshots__/<platform>/`. Playwright picks the folder from `process.platform`, so Linux, macOS and Windows each keep their own set. The first run on a new platform has no baselines and reports each capture as missing: run `npm run test:visual:update`, review every PNG it writes, and commit the set. No set is committed yet.
+Approved baselines live in `tests/browser/__screenshots__/<platform>/`. Playwright picks the folder from `process.platform`, so Linux, macOS and Windows each keep their own set. The first run on a new platform has no baselines and reports each capture as missing: run `npm run test:visual:update`, review every PNG it writes, and commit the set. The repository includes 30 Windows baselines in the win32 folder.
 
 ## Visual regression
 
@@ -34,7 +34,9 @@ Approved baselines live in `tests/browser/__screenshots__/<platform>/`. Playwrig
 
 Each capture is made in a repeatable state. Timers are frozen before the page loads, so the KERES replay and interval-driven demos can't advance. CSS animations are disabled. Fonts and images finish loading first, and lazy images are switched to eager. The Vercel analytics scripts are stubbed because the static server has no `/_vercel` routes. The production build is used, so the development `N` badge never appears.
 
-**Tolerance:** a pixel counts as changed above a 0.02 color difference (`threshold`), and a capture fails when more than 0.002% of its pixels change (`maxDiffPixelRatio: 0.00002`). Same-machine reruns produce identical pixels. The looser defaults (0.2 / 0.05%) missed a real accent-color change, so don't relax these without re-running the failure check below.
+**Tolerance:** a pixel counts as changed above a 0.02 color difference (`threshold`), and a capture fails when more than 0.002% of its pixels change (`maxDiffPixelRatio: 0.00002`). A pass can include small differences. The looser defaults (0.2 / 0.05%) missed a real accent-color change, so don't relax these without re-running the failure check below.
+
+The test clock starts one minute before its pause target to allow for browser startup latency. Each image must decode successfully before capture. Before full-page comparisons, the suite brings offscreen photos into view, captures a viewport frame to force painting, then restores the original scroll position. Full-page laptop checks outside the homepage allow 30 seconds for screenshot comparison within a 60-second test budget. If a capture fails, inspect the trace and diff before changing the expected image.
 
 **Updating baselines:** only after looking at the diff.
 
@@ -52,12 +54,12 @@ Each capture is made in a repeatable state. Timers are frozen before the page lo
 | --- | --- |
 | Axe scan: desktop, 320px, open menu, reduced-motion replay | Yes |
 | No horizontal scroll at 320px | Yes |
-| Menu: Enter opens, Tab stays inside, Escape closes, focus returns to the button | Yes |
+| Menu opens with Enter, each Tab and Shift+Tab reaches the expected link and wraps, Escape restores focus | Yes |
 | Skip link is the first tab stop and moves focus to main content | Yes |
-| Visible focus indicator on a project row, View replay and the debug link | Yes |
+| Keyboard focus indicator on each project row, View replay and the debug link | Yes |
 | Interactive targets at least 24 × 24 px (WCAG 2.5.8) at 1280 and 320 | Yes |
 | Reduced motion: replay is manual, phases select by keyboard, Reset returns to formation and announces it | Yes |
-| Motion on: View replay runs the sequence to the event-record hold | Yes |
+| View replay reaches reform, holds at phase six and restarts from formation with Space on Play | Yes |
 
 Failures print each rule, its impact, a help link, and up to five failing elements.
 

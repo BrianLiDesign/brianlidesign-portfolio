@@ -1,5 +1,19 @@
 # Design QA
 
+## P3 stabilization on Windows · 2026-12-19
+
+The local production export passed `npm run preflight` (14 unit tests, 15 generated entries) and `npm run test:a11y` (8/8). Windows Chrome 159.0.8154.110 ran the visual suite with one worker, DPR 1, no retries, threshold 0.02 and maximum changed-pixel ratio 0.00002.
+
+| Consecutive `npm run test:visual` runs | Passed | Duration |
+| --- | --- | --- |
+| 1 | 28/28 | 38.7s |
+| 2 | 28/28 | 37.1s |
+| 3 | 28/28 | 38.2s |
+
+The original Windows review saw clock setup errors and full-page gallery timeouts. The helper now installs the clock before its pause target, requires successful image decoding and requests synchronous painting. Large desktop route captures have a longer comparison budget. The accessibility suite tabs through the menu in both directions, checks keyboard focus across project rows, includes visible inline targets and verifies the replay holds at reform and restarts.
+
+The earlier Windows images showed lowercase branding and uppercase homepage labels. The working tree restored global styles and changed capitalization during stabilization. The new candidate set reflects those edits and retains the dark-teal menu contrast fix. Comparison also showed minor Operation Surf image rendering differences. Candidate generation was separate from the three comparisons. All 30 image hashes remained unchanged throughout the comparisons. The homepage was accepted after local review. The 30 Windows screenshots are the reference set for future comparisons.
+
 ## Homepage pilot · P3 (2026-12-19)
 
 Scope: the homepage folio pilot after P1 and P2. P3 added automated accessibility and visual regression suites, a development-only design reference, documentation, and removed obsolete homepage code. No route other than the homepage was redesigned. The comparison baseline is the uncommitted pilot working tree before P3.

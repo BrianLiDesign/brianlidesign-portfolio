@@ -54,10 +54,6 @@
   font-size: 0.75rem;
 }
 
-.fullBleed {
-  margin-inline: calc(-1 * var(--space-gutter));
-}
-
 .tableWrap {
   overflow-x: auto;
 }

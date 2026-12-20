@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { viewports } from "./helpers";
 
 // Automated accessibility regression checks for the rendered homepage.
@@ -7,6 +7,17 @@ import { viewports } from "./helpers";
 // It does not replace manual review: see docs/browser-tests.md.
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+async function tabTo(target: Locator) {
+  const page = target.page();
+  // Bound the search so a missing tab stop or focus trap produces an actionable failure.
+  const limit = await page.locator("a[href], button, input, select, textarea, [tabindex]").count();
+  for (let i = 0; i < limit; i++) {
+    await page.keyboard.press("Tab");
+    if (await target.evaluate((el) => el === document.activeElement)) return;
+  }
+  await expect(target).toBeFocused();
+}
 
 async function open(page: Page, route = "/") {
   await page.route("**/_vercel/**", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
@@ -51,7 +62,7 @@ test("expanded navigation: labels, Escape, focus return and trap", async ({ page
   await page.setViewportSize(viewports.mobile);
   await open(page);
   const toggle = page.getByRole("button", { name: "Open navigation menu" });
-  await toggle.focus();
+  await tabTo(toggle);
   await page.keyboard.press("Enter");
   const panel = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(panel).toBeVisible();
@@ -59,10 +70,16 @@ test("expanded navigation: labels, Escape, focus return and trap", async ({ page
   await settleMotion(page);
   await expectNoViolations(page, "menu open", "#mobile-navigation-panel");
 
-  // Tab cycles inside the open menu.
-  const stops = await panel.locator("a[href]").count();
-  for (let i = 0; i <= stops; i += 1) await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "Close navigation menu" })).toBeFocused();
+  const close = page.getByRole("button", { name: "Close navigation menu" });
+  const links = await panel.getByRole("link").all();
+  expect(links.length).toBeGreaterThan(0);
+  for (const key of ["Tab", "Shift+Tab"]) {
+    const order = key === "Tab" ? links : [...links].reverse();
+    for (const stop of [...order, close]) {
+      await page.keyboard.press(key);
+      await expect(stop).toBeFocused();
+    }
+  }
 
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
@@ -83,9 +100,10 @@ test("skip link is first and moves focus to main content", async ({ page }) => {
 test("keyboard focus is visible on project rows and actions", async ({ page }) => {
   await page.setViewportSize(viewports.laptop);
   await open(page);
-  const targets = [page.locator(".folio-row").first(), page.locator("#view-keres-replay"), page.locator(".debug-card__link")];
-  for (const target of targets) {
-    await target.focus();
+  const rows = await page.locator(".folio-row").all();
+  expect(rows.length).toBeGreaterThan(0);
+  for (const target of [page.locator("#view-keres-replay"), ...rows, page.locator(".debug-card__link")]) {
+    await tabTo(target);
     const ring = await target.evaluate((el) => {
       const s = getComputedStyle(el);
       return { outline: s.outlineStyle !== "none" && Number.parseFloat(s.outlineWidth) > 0, shadow: s.boxShadow !== "none" };
@@ -94,13 +112,13 @@ test("keyboard focus is visible on project rows and actions", async ({ page }) =
   }
 });
 
-test("interactive targets in the main content are at least 24 x 24 px", async ({ page }) => {
+test("visible homepage links and buttons are at least 24 x 24 px", async ({ page }) => {
   for (const size of [viewports.laptop, viewports.short]) {
     await page.setViewportSize(size);
     await open(page);
     const small = await page.evaluate(() =>
-      Array.from(document.querySelectorAll<HTMLElement>("main a[href], main button, footer a[href], header a[href], header button"))
-        .filter((el) => el.offsetParent !== null && getComputedStyle(el).display !== "inline")
+      Array.from(document.querySelectorAll<HTMLElement>("a[href], button"))
+        .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility === "visible")
         .map((el) => ({ el, r: el.getBoundingClientRect() }))
         .filter(({ r }) => r.width > 0 && (r.width < 24 || r.height < 24))
         .map(({ el, r }) => `${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 40)}" ${Math.round(r.width)}x${Math.round(r.height)}`),
@@ -119,7 +137,7 @@ test("reduced motion: replay is manual, phases select, Reset announces", async (
   await expect(replay.getByRole("button", { name: "Pause simulation trace" })).toBeDisabled();
 
   const intercept = replay.getByRole("button", { name: "Show intercept phase" });
-  await intercept.focus();
+  await tabTo(intercept);
   await page.keyboard.press("Enter");
   await expect(intercept).toHaveAttribute("aria-pressed", "true");
 
@@ -136,6 +154,12 @@ test("motion on: View replay runs the sequence to completion", async ({ page }) 
   await open(page);
   await page.locator("#view-keres-replay").click();
   const replay = page.locator("#keres-replay");
-  await expect(replay.getByRole("button", { name: "Show event record phase" })).toHaveAttribute("aria-pressed", "true", { timeout: 10_000 });
-  await expect(replay.getByRole("button", { name: "Pause simulation trace" })).toBeEnabled();
+  const status = replay.locator("[aria-live]");
+  await expect(status).toContainText(/phase 6 of 6 · reform/i);
+  await expect(status).toHaveAttribute("aria-live", "polite");
+  await expect(replay.getByText("trace held")).toBeVisible();
+  await replay.getByRole("button", { name: "Play simulation trace", exact: true }).press("Space");
+  await expect(status).toHaveAttribute("aria-live", "off");
+  await expect(status).toContainText(/formation/i);
+  await expect(status).toContainText(/track/i);
 });

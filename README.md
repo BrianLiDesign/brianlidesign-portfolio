@@ -130,8 +130,10 @@ time ([ADR-0004](docs/adr/0004-page-themes-over-one-foundation.md)).
 2. For a photo, add the key to `src/content/portfolio-images.json` with its
    source under `public/assets/images/`, widths, aspect ratio and `sizes`, then
    regenerate the images.
-3. Check the row on `/design-reference`, then run `npm run test:a11y` and
-   `npm run test:visual`, and update the baselines once the diff looks right.
+3. Check the row on `/design-reference`, then run `npm run build` to refresh
+   the static export. Both browser suites read `out/`.
+4. Run `npm run test:a11y` and `npm run test:visual`. Review the screenshot
+   differences before updating any baselines.
 
 ### Regenerating homepage images
 
