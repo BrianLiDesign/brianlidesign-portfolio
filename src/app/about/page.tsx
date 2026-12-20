@@ -28,13 +28,13 @@ import {
   technicalSkills,
 } from "@/content/about";
 import { Tag } from "@/components/ui/tag";
-import { Card } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import { TrackedButtonLink } from "@/components/analytics/tracked-button-link";
 import { routes } from "@/lib/routes";
 import { createPageMetadata } from "@/lib/metadata";
 import { professionalPositioning } from "@/content/positioning";
+import styles from "./about.module.css";
 
 export const metadata = createPageMetadata({
   title: "About — Brian Li",
@@ -106,51 +106,55 @@ function CareerCard({ entry }: { entry: CareerEntry }) {
   const FallbackIcon = careerIcons[entry.fallbackIcon];
 
   return (
-    <Card className={`experience-card${entry.status === "current" ? " experience-card--current" : ""}`}>
-      <div className="experience-card__header">
-        <div className="experience-card__mark" aria-hidden="true">
-          {entry.organizationMark ? (
-            <Image
-              alt=""
-              className="experience-card__mark-image"
-              height={44}
-              src={entry.organizationMark.src}
-              width={44}
-            />
-          ) : FallbackIcon ? (
-            <FallbackIcon className="experience-card__icon" size={22} />
+    <article className={styles.entry}>
+      <div>
+        <div className={styles.entryHeader}>
+          <div className={styles.entryMark} aria-hidden="true">
+            {entry.organizationMark ? (
+              <Image
+                alt=""
+                className={styles.entryMarkImage}
+                height={44}
+                src={entry.organizationMark.src}
+                width={44}
+              />
+            ) : FallbackIcon ? (
+              <FallbackIcon className={styles.entryIcon} size={22} />
+            ) : null}
+          </div>
+          <div className={styles.entryIdentity}>
+            <p className={styles.entryRole}>{entry.role}</p>
+            <h3>{entry.organization}</h3>
+          </div>
+        </div>
+        <div className={styles.entryMeta}>
+          <p className={styles.entryPeriod}>{entry.period}</p>
+          {entry.status === "current" ? <span className={styles.entryStatus}>Current</span> : null}
+        </div>
+      </div>
+      <div className={styles.entryDetails}>
+        <p>{entry.scope}</p>
+        {entry.bullets?.length ? (
+          <ul className={styles.entryBullets}>
+            {entry.bullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+        ) : null}
+        <div className={styles.entryFooter}>
+          <div className="tag-list">
+            {entry.tags.map((tag) => (
+              <Tag key={tag}>{tag}</Tag>
+            ))}
+          </div>
+          {entry.relatedHref ? (
+            <ButtonLink className={styles.entryLink} href={entry.relatedHref} variant="quiet">
+              View related case study
+            </ButtonLink>
           ) : null}
         </div>
-        <div className="experience-card__identity">
-          <p className="experience-card__role">{entry.role}</p>
-          <h3>{entry.organization}</h3>
-        </div>
       </div>
-      <div className="experience-card__meta">
-        <p className="experience-card__period">{entry.period}</p>
-        {entry.status === "current" ? <span className="experience-card__status">Current</span> : null}
-      </div>
-      <p className="experience-card__scope">{entry.scope}</p>
-      {entry.bullets?.length ? (
-        <ul className="experience-card__bullets">
-          {entry.bullets.map((bullet) => (
-            <li key={bullet}>{bullet}</li>
-          ))}
-        </ul>
-      ) : null}
-      <div className="experience-card__footer">
-        <div className="tag-list">
-          {entry.tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-        </div>
-        {entry.relatedHref ? (
-          <ButtonLink className="experience-card__link" href={entry.relatedHref} variant="quiet">
-            View related case study
-          </ButtonLink>
-        ) : null}
-      </div>
-    </Card>
+    </article>
   );
 }
 
@@ -158,28 +162,28 @@ export default function AboutPage() {
   const storyPhotosWithSrc = storyPhotos.filter((photo) => photo.src);
 
   return (
-    <div className="about-page">
+    <div className={styles.page}>
       {/* Section 1 — Hero intro */}
-      <section className="content-page about-hero">
-        <div className="about-hero__grid">
-          <div className="about-hero__copy">
-            <p className="section-label">{aboutIntro.label}</p>
+      <section className={styles.hero}>
+        <div className={styles.heroGrid}>
+          <div className={styles.heroCopy}>
+            <p className={styles.label}>{aboutIntro.label}</p>
             <h1>{aboutIntro.heading}</h1>
-            <p className="about-hero__lead">{aboutIntro.lead}</p>
-            <blockquote className="about-hero__motto">
-              <span aria-hidden="true" className="about-hero__motto-mark">
+            <p className={styles.lead}>{aboutIntro.lead}</p>
+            <blockquote className={styles.motto}>
+              <span aria-hidden="true" className={styles.mottoMark}>
                 ≋
               </span>
               {aboutIntro.motto}
             </blockquote>
           </div>
-          <div className="about-portrait">
-            <div className="about-portrait__frame">
+          <div className={styles.portrait}>
+            <div className={styles.portraitFrame}>
               <Image
                 alt="Brian Li portrait"
                 fill
                 priority
-                sizes="(max-width: 980px) 240px, 320px"
+                sizes="(max-width: 560px) 104px, (max-width: 980px) 180px, 320px"
                 src="/assets/images/personal/brian-li-portrait-square.jpg"
               />
             </div>
@@ -188,31 +192,31 @@ export default function AboutPage() {
       </section>
 
       {/* Section 2 — My story */}
-      <section className="content-page about-story">
-        <div className="content-page__grid">
+      <section className={styles.section}>
+        <div className={styles.storyGrid}>
           <div>
             {story.paragraphs.slice(0, 2).map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
 
             {storyPhotosWithSrc.length > 0 ? (
-              <div className="photo-row">
+              <div className={styles.photoRow}>
                 {storyPhotosWithSrc.map((photo) => (
-                  <figure className="photo-slot" key={photo.caption}>
+                  <figure className={styles.photo} key={photo.caption}>
                     {photo.src ? (
                       <Image
                         alt={photo.alt}
-                        className="photo-slot__image"
+                        className={styles.photoImage}
                         fill
-                        sizes="(max-width: 980px) 100vw, 50vw"
+                        sizes="(max-width: 560px) 100vw, 50vw"
                         src={photo.src}
                       />
                     ) : (
-                      <span className="photo-slot__placeholder" aria-label={photo.alt} role="img">
-                        <span className="photo-slot__placeholder-icon">◻</span>
+                      <span className={styles.photoPlaceholder} aria-label={photo.alt} role="img">
+                        <span className={styles.photoPlaceholderIcon}>◻</span>
                       </span>
                     )}
-                    <figcaption className="photo-slot__caption">{photo.caption}</figcaption>
+                    <figcaption className={styles.caption}>{photo.caption}</figcaption>
                   </figure>
                 ))}
               </div>
@@ -222,14 +226,14 @@ export default function AboutPage() {
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
           </div>
-          <aside className="content-aside">
-            <h2 className="about-aside__heading">{story.aside.heading}</h2>
-            <ul className="about-aside__list">
+          <aside className={styles.aside}>
+            <h2 className={styles.asideHeading}>{story.aside.heading}</h2>
+            <ul className={styles.asideList}>
               {story.aside.items.map((item) => {
                 const Icon = asideIcons[item.icon];
                 return (
                   <li key={item.text}>
-                    {Icon ? <Icon aria-hidden="true" className="about-aside__icon" size={16} /> : null}
+                    {Icon ? <Icon aria-hidden="true" className={styles.asideIcon} size={16} /> : null}
                     <span>{item.text}</span>
                   </li>
                 );
@@ -240,17 +244,17 @@ export default function AboutPage() {
       </section>
 
       {/* Section 3 - Work experience */}
-      <section className="content-page about-career-section">
-        <div className="section-heading">
+      <section className={styles.section}>
+        <div className={styles.sectionHeading}>
           <div>
-            <p className="section-label">Work experience</p>
+            <p className={styles.label}>Work experience</p>
             <h2>Testing, simulation, software, and support in real operating contexts.</h2>
           </div>
-          <p className="section-heading__credibility">
+          <p className={styles.sectionIntro}>
             Scope first, with metrics included only when they make the work easier to understand.
           </p>
         </div>
-        <div className="experience-grid experience-grid--work">
+        <div className={styles.experience}>
           {workExperience.map((entry) => (
             <CareerCard entry={entry} key={entry.id} />
           ))}
@@ -258,17 +262,17 @@ export default function AboutPage() {
       </section>
 
       {/* Section 4 - Leadership and community */}
-      <section className="content-page about-leadership">
-        <div className="section-heading">
+      <section className={styles.section}>
+        <div className={styles.sectionHeading}>
           <div>
-            <p className="section-label">Leadership &amp; community</p>
+            <p className={styles.label}>Leadership &amp; community</p>
             <h2>Current roles guiding technical work and community outcomes.</h2>
           </div>
-          <p className="section-heading__credibility">
+          <p className={styles.sectionIntro}>
             Project direction, developer support, and engineering work grounded in the people it serves.
           </p>
         </div>
-        <div className="experience-grid experience-grid--leadership">
+        <div className={styles.experience}>
           {leadershipExperience.map((entry) => (
             <CareerCard entry={entry} key={entry.id} />
           ))}
@@ -276,10 +280,10 @@ export default function AboutPage() {
       </section>
 
       {/* Section 5 - Education */}
-      <section className="content-page about-education">
-        <p className="section-label">Education</p>
+      <section className={styles.section}>
+        <p className={styles.label}>Education</p>
         <h2>{education.school}</h2>
-        <div className="field-notes">
+        <div className={styles.fieldNotes}>
           <p>
             <span>degree:</span> {education.degree}
           </p>
@@ -287,16 +291,16 @@ export default function AboutPage() {
             <span>expected:</span> {education.expected}
           </p>
         </div>
-        <div className="about-coursework">
-          <p className="about-coursework__label">Relevant coursework</p>
+        <div className={styles.coursework}>
+          <p className={styles.subLabel}>Relevant coursework</p>
           <div className="tag-list">
             {education.coursework.map((course) => (
               <Tag key={course}>{course}</Tag>
             ))}
           </div>
         </div>
-        <div className="about-coursework">
-          <p className="about-coursework__label">Campus involvement</p>
+        <div className={styles.coursework}>
+          <p className={styles.subLabel}>Campus involvement</p>
           <div className="tag-list">
             {education.affiliations.map((affiliation) => (
               <Tag key={affiliation}>{affiliation}</Tag>
@@ -304,9 +308,9 @@ export default function AboutPage() {
           </div>
         </div>
         {education.highschool ? (
-          <div className="about-highschool">
+          <div className={styles.highschool}>
             <h2>{education.highschool.school}</h2>
-            <div className="field-notes field-notes--compact">
+            <div className={styles.fieldNotes}>
               <p>
                 <span>graduated:</span> {education.highschool.graduated}
               </p>
@@ -316,15 +320,15 @@ export default function AboutPage() {
       </section>
 
       {/* Section 6 - Technical strengths */}
-      <section className="content-page about-skills" id="technical-skills">
-        <p className="section-label">Technical strengths</p>
-        <div className="skill-grid">
+      <section className={styles.section} id="technical-skills">
+        <p className={styles.label}>Technical strengths</p>
+        <div className={styles.skillGrid}>
           {technicalSkills.map((group) => {
             const Icon = skillIcons[group.icon];
             return (
-              <div className="skill-group" key={group.label}>
-                <p className="skill-group__label">
-                  {Icon ? <Icon aria-hidden="true" className="skill-group__icon" size={16} /> : null}
+              <div className={styles.skillGroup} key={group.label}>
+                <p className={styles.skillLabel}>
+                  {Icon ? <Icon aria-hidden="true" className={styles.asideIcon} size={16} /> : null}
                   {group.label}
                 </p>
                 <div className="tag-list">
@@ -338,17 +342,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="content-page about-principles">
-        <div className="section-heading">
+      <section className={styles.section}>
+        <div className={styles.sectionHeading}>
           <div>
-            <p className="section-label">Working principles</p>
+            <p className={styles.label}>Working principles</p>
             <h2>Understandable, local, human - in practice.</h2>
           </div>
-          <p className="section-heading__credibility">
+          <p className={styles.sectionIntro}>
             These are the behaviors behind the motto, not just portfolio copy.
           </p>
         </div>
-        <div className="principle-grid">
+        <div className={styles.principles}>
           {workingPrinciples.map((principle) => (
             <article key={principle.title}>
               <h3>{principle.title}</h3>
@@ -358,8 +362,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="content-page about-currently-learning">
-        <p className="section-label">Currently learning</p>
+      <section className={styles.section}>
+        <p className={styles.label}>Currently learning</p>
         <div className="tag-list">
           {currentlyLearning.map((item) => (
             <Tag key={item}>{item}</Tag>
@@ -367,11 +371,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="content-page about-cta">
+      <section className={styles.cta}>
         <h2>
           If you are building reliable systems around {professionalPositioning.focusAreas}, I would be glad to talk.
         </h2>
-        <div className="hero-section__actions" aria-label="About page actions" role="group">
+        <div className={styles.actions} aria-label="About page actions" role="group">
           <TrackedAnchor
             analytics={{
               kind: "contact",

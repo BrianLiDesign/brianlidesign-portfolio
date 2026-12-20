@@ -4,7 +4,7 @@ The homepage pairs a personal introduction with a project index. Each row gives 
 
 ## Scope
 
-[HomePage](../src/app/page.tsx) imports [portfolio.css](../src/styles/portfolio.css) and sets the `portfolio` class on its wrapper: that wrapper opts the page into the folio theme. Tokens are defined once, in [tokens.css](../src/styles/tokens.css) (see [ADR-0004](adr/0004-page-themes-over-one-foundation.md)). The shared header, menu, contact block and footer live in [globals.css](../src/styles/globals.css) and appear on every route. The case-study archive and detail routes keep the notebook treatment until the rollout reaches them.
+[HomePage](../src/app/page.tsx) imports [portfolio.css](../src/styles/portfolio.css) and sets the `portfolio` class on its wrapper to opt into the folio theme. [About](../src/app/about/page.tsx) uses the same role tokens through its [CSS Module](../src/app/about/about.module.css), with display type for headings, Georgia for the personal story, and ruled rows for experience. Tokens are defined in [tokens.css](../src/styles/tokens.css). See [ADR-0004](adr/0004-page-themes-over-one-foundation.md). The shared header, menu, contact block and footer live in [globals.css](../src/styles/globals.css). The case-study archive and detail routes keep the notebook treatment.
 
 Current homepage order: **HeroSection** (introduction and the **ProofChips** project index) → **FlagshipKeres** → **CommunityBridge** → **HowIWork** → **DebugLogTeaser**, then the shared contact block and footer.
 

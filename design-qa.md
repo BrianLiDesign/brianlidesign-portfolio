@@ -1,5 +1,15 @@
 # Design QA
 
+## About folio rollout
+
+`/about` uses the homepage role tokens through a page-specific CSS Module. The introduction uses the display type and existing portrait. The personal story uses the folio serif, and work and leadership entries use ruled rows. The exported page retains the same body text, heading levels, image descriptions and links.
+
+Checked at 320, 390, 560, 561, 768, 980, 981, 1440 and 1920px with no horizontal overflow on About. The résumé and email destinations are unchanged, and the page’s case-study link opens the index. The two About screenshot baselines are the only planned visual updates. The comparison against the original set passed on every other route.
+
+Preflight passed with 16 unit tests, and the browser accessibility suite passed 9/9. Two full Windows visual comparisons passed 28/28. An intervening run reproduced the known 281-pixel Spontus image variance. Three focused Spontus retests passed against the same baseline. No other route’s baselines or comparison tolerances changed.
+
+The About main region had no automated axe violations at the two tested widths. The full-page scan still flags shared header naming and footer contrast and target-size issues that also appear on the live About page. Screen reader output and physical touch were outside this check.
+
 ## P3 stabilization on Windows · 2026-12-19
 
 The local production export passed `npm run preflight` (14 unit tests, 15 generated entries) and `npm run test:a11y` (8/8). Windows Chrome 159.0.8154.110 ran the visual suite with one worker, DPR 1, no retries, threshold 0.02 and maximum changed-pixel ratio 0.00002.

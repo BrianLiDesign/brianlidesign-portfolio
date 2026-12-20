@@ -1,0 +1,381 @@
+.page {
+  color: var(--color-copy);
+  font: 400 1.0625rem/1.55 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.page :is(h1, h2, h3) {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.page h1 {
+  font-size: var(--type-title);
+}
+
+.page h2 {
+  font-size: var(--type-heading);
+}
+
+.page p {
+  margin: 0;
+}
+
+.hero,
+.section,
+.cta {
+  padding: var(--space-section) var(--space-gutter);
+}
+
+.section,
+.cta {
+  border-top: var(--rule);
+}
+
+.page .label {
+  color: var(--color-accent);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  letter-spacing: 0.055em;
+  margin-bottom: var(--space-unit);
+}
+
+.heroGrid,
+.storyGrid,
+.sectionHeading {
+  align-items: start;
+  display: grid;
+  gap: var(--space-gap);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.heroGrid {
+  align-items: center;
+}
+
+.heroCopy .lead {
+  margin-top: var(--space-gap);
+  max-width: 56ch;
+}
+
+.motto {
+  border-top: var(--rule);
+  color: var(--color-accent);
+  display: flex;
+  font: 500 var(--type-label)/1.6 var(--font-mono);
+  gap: var(--space-unit);
+  margin: var(--space-gap) 0 0;
+  max-width: 52ch;
+  padding-top: var(--space-unit);
+}
+
+.mottoMark {
+  flex: none;
+}
+
+.portrait {
+  justify-self: end;
+  width: min(100%, 20rem);
+}
+
+.portraitFrame {
+  aspect-ratio: 1;
+  border: var(--rule);
+  box-shadow: var(--shadow-paper);
+  overflow: hidden;
+  position: relative;
+}
+
+.portraitFrame img,
+.photoImage {
+  object-fit: cover;
+}
+
+.storyGrid > div {
+  color: var(--color-ink);
+  display: grid;
+  font: 400 clamp(1.125rem, 2vw, 1.375rem)/1.55 var(--font-story);
+  gap: var(--space-gap);
+  max-width: 62ch;
+}
+
+.aside {
+  background: var(--color-paper-strong);
+  border: var(--rule);
+  padding: var(--space-gap);
+}
+
+.page .asideHeading {
+  font-size: 1.25rem;
+}
+
+.asideList,
+.entryBullets {
+  display: grid;
+  gap: var(--space-unit);
+}
+
+.asideList {
+  list-style: none;
+  margin: var(--space-gap) 0 0;
+  padding: 0;
+}
+
+.asideList li,
+.skillLabel {
+  align-items: baseline;
+  display: flex;
+  gap: var(--space-unit);
+}
+
+.asideIcon,
+.entryIcon {
+  color: var(--color-accent);
+  flex: none;
+}
+
+.photoRow,
+.skillGrid,
+.principles {
+  display: grid;
+  gap: var(--space-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+  border: var(--rule);
+  margin: 0 0 var(--space-gap);
+  position: relative;
+}
+
+.photoPlaceholder {
+  display: grid;
+  inset: 0;
+  place-items: center;
+  position: absolute;
+}
+
+.photoPlaceholderIcon {
+  color: var(--color-muted);
+}
+
+.caption {
+  color: var(--color-muted);
+  font: 400 var(--type-label)/1.5 var(--font-mono);
+  position: absolute;
+  top: calc(100% + var(--space-unit));
+}
+
+.sectionHeading {
+  align-items: end;
+  margin-bottom: var(--space-gap);
+}
+
+.sectionIntro {
+  max-width: 38ch;
+}
+
+.experience {
+  border-top: var(--rule);
+}
+
+.entry {
+  border-bottom: var(--rule);
+  display: grid;
+  gap: var(--space-unit) var(--space-gap);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  padding-block: var(--space-gap);
+}
+
+.entryHeader {
+  align-items: start;
+  display: flex;
+  gap: var(--space-unit);
+}
+
+.entryMark {
+  align-items: center;
+  background: var(--color-paper-strong);
+  border: var(--rule);
+  display: flex;
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  justify-content: center;
+}
+
+.entryMarkImage {
+  height: 2.125rem;
+  object-fit: contain;
+  width: 2.125rem;
+}
+
+.entryIdentity {
+  min-width: 0;
+}
+
+.page .entryRole,
+.page .subLabel,
+.page .skillLabel {
+  color: var(--color-accent);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  margin-bottom: var(--space-unit);
+}
+
+.entry h3 {
+  font-size: clamp(1.25rem, 2.15vw, 1.8rem);
+  text-wrap: wrap;
+}
+
+.entryMeta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-unit);
+  margin-top: var(--space-unit);
+}
+
+.entryPeriod,
+.entryStatus,
+.fieldNotes span {
+  font: 400 var(--type-label)/1.5 var(--font-mono);
+}
+
+.entryStatus {
+  border: var(--rule);
+  color: var(--color-accent);
+  padding: 0.125rem var(--space-unit);
+}
+
+.entryDetails {
+  display: grid;
+  gap: var(--space-unit);
+}
+
+.entryBullets {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.entryFooter {
+  display: grid;
+  gap: var(--space-unit);
+  padding-top: var(--space-unit);
+}
+
+.entryLink {
+  justify-self: start;
+}
+
+.fieldNotes {
+  display: grid;
+  gap: var(--space-unit);
+  margin-top: var(--space-gap);
+}
+
+.fieldNotes span {
+  color: var(--color-accent);
+}
+
+.coursework,
+.highschool,
+.skillGrid {
+  margin-top: var(--space-gap);
+}
+
+.highschool,
+.skillGroup,
+.principles article {
+  border-top: var(--rule);
+  padding-top: var(--space-gap);
+}
+
+.page .highschool h2 {
+  font-size: var(--type-project);
+}
+
+.principles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.principles h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-unit);
+}
+
+.cta {
+  background: var(--color-paper-strong);
+}
+
+.cta h2 {
+  max-width: 30ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-unit);
+  margin-top: var(--space-gap);
+}
+
+.page :global(.button) {
+  font: 500 0.875rem/1.4 var(--font-mono);
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  transition: background-color var(--motion-color), color var(--motion-color);
+}
+
+.page :global(.button--primary) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.page :global(.button--primary):hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .portrait {
+    width: min(100%, 11.25rem);
+  }
+
+  .storyGrid,
+  .sectionHeading {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .page h1 {
+    font-size: min(var(--type-title), 9.5vw);
+  }
+
+  .heroGrid,
+  .entry,
+  .photoRow,
+  .skillGrid,
+  .principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait {
+    grid-row: 1;
+    justify-self: start;
+    width: 6.5rem;
+  }
+
+  .portraitFrame {
+    border-radius: 50%;
+    box-shadow: none;
+  }
+}

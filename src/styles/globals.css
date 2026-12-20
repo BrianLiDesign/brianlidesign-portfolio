@@ -4367,20 +4367,9 @@ input[type="range"] {
   padding-left: 1rem;
 }
 
-.content-page__grid {
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-}
-
-.content-aside,
 .writing-card {
   border: 1px solid var(--color-line);
   padding: 1.5rem;
-}
-
-.content-aside li {
-  margin-bottom: 0.8rem;
 }
 
 .writing-list,
@@ -4418,410 +4407,6 @@ input[type="range"] {
 
 .writing-card__link:hover span {
   transform: translateX(0.2rem);
-}
-
-/* About page */
-
-.about-page .content-page {
-  min-height: auto;
-  padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
-}
-
-.about-page .about-hero {
-  padding-bottom: clamp(1rem, 2vw, 1.5rem);
-  padding-top: clamp(2.5rem, 6vw, 4rem);
-}
-
-.about-page .about-cta {
-  padding-bottom: clamp(2.5rem, 6vw, 4rem);
-}
-
-.about-page .about-story {
-  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
-}
-
-.about-page .content-page__grid > div > p {
-  margin: 0 0 1rem;
-}
-
-.about-page .content-page__grid > div > p:last-child {
-  margin-bottom: 0;
-}
-
-.about-page .section-label {
-  margin-bottom: 0.75rem;
-}
-
-.about-page .section-heading {
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
-}
-
-.about-page .principle-grid {
-  margin-top: 1.25rem;
-}
-
-.about-page .field-notes {
-  margin-top: 1rem;
-}
-
-.about-page .field-notes--compact {
-  margin-top: 0.75rem;
-}
-
-.about-page .about-coursework {
-  margin-top: 1.25rem;
-}
-
-.about-page .about-highschool {
-  border-top: 1px solid var(--color-line);
-  margin-top: 1.75rem;
-  padding-top: 1.75rem;
-}
-
-.about-page .about-highschool h2 {
-  font-size: clamp(1.4rem, 2.5vw, 2rem) !important;
-  margin-bottom: 0;
-  max-width: 720px;
-}
-
-.about-hero {
-  min-height: auto;
-}
-
-.about-hero__grid {
-  align-items: start;
-  display: grid;
-  gap: clamp(2rem, 4vw, 3rem);
-  grid-template-columns: 1.3fr 0.7fr;
-}
-
-.about-hero__copy {
-  min-width: 0;
-}
-
-.about-hero__lead {
-  border-left: 2px solid var(--color-teal);
-  color: var(--color-ink) !important;
-  font-size: 1.15rem;
-  line-height: 1.6;
-  max-width: 720px;
-  padding-left: 1rem;
-}
-
-.about-hero__motto {
-  border: 1px solid var(--color-teal);
-  color: var(--color-ink);
-  display: flex;
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  gap: 0.75rem;
-  letter-spacing: 0.02em;
-  line-height: 1.5;
-  margin: 1.5rem 0 0;
-  max-width: 520px;
-  padding: 1rem 1.2rem;
-}
-
-.about-hero__motto-mark {
-  color: var(--color-teal);
-  flex: 0 0 auto;
-  font-size: 1.1rem;
-  line-height: 1.3;
-}
-
-.about-portrait {
-  display: flex;
-  justify-content: center;
-}
-
-.about-portrait__frame {
-  aspect-ratio: 3 / 4;
-  border: 1px solid var(--color-line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 320px;
-  position: relative;
-  width: 100%;
-}
-
-.about-portrait__frame img {
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
-}
-
-.about-portrait__label {
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-/* Story section */
-
-.about-story {
-  border-top: 1px solid var(--color-line);
-  min-height: auto;
-  padding-top: 2rem;
-}
-
-.about-aside__heading {
-  font-size: 1.4rem !important;
-  margin-bottom: 1rem;
-}
-
-.about-aside__list {
-  list-style: none;
-  padding: 0;
-}
-
-.about-aside__list li {
-  align-items: flex-start;
-  display: flex;
-  gap: 0.65rem;
-  margin-bottom: 0.8rem;
-}
-
-.about-aside__icon {
-  color: var(--color-teal);
-  flex: 0 0 auto;
-  margin-top: 0.2rem;
-}
-
-/* Photo row */
-
-.photo-row {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: 1fr 1fr;
-  margin: 2rem 0;
-}
-
-.photo-slot {
-  margin: 0;
-  position: relative;
-}
-
-.photo-slot__placeholder {
-  align-items: center;
-  aspect-ratio: 16 / 10;
-  border: 1px dashed var(--color-line);
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-.photo-slot__placeholder-icon {
-  color: var(--color-line);
-  font-size: 1.5rem;
-}
-
-.photo-slot__image {
-  aspect-ratio: 16 / 10;
-  border: 1px solid var(--color-line);
-  object-fit: cover;
-  position: relative !important;
-  width: 100%;
-}
-
-.photo-slot__caption {
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
-  margin-top: 0.5rem;
-  text-transform: uppercase;
-}
-
-/* Experience */
-
-.about-career-section,
-.about-leadership {
-  border-top: 1px solid var(--color-line);
-}
-
-.experience-grid {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.experience-card {
-  border-top: 1px solid var(--color-line);
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.experience-card--current {
-  border-top-color: var(--color-teal);
-}
-
-.experience-card__header {
-  align-items: flex-start;
-  display: flex;
-  gap: 0.85rem;
-}
-
-.experience-card__mark {
-  align-items: center;
-  background: var(--color-paper-strong);
-  border: 1px solid var(--color-line);
-  display: flex;
-  flex: 0 0 48px;
-  height: 48px;
-  justify-content: center;
-  width: 48px;
-}
-
-.experience-card__mark-image {
-  filter: none;
-  height: 40px;
-  object-fit: contain;
-  width: 40px;
-}
-
-.experience-card__icon {
-  color: var(--color-teal);
-  flex: 0 0 auto;
-}
-
-.experience-card__identity {
-  min-width: 0;
-}
-
-.experience-card__role {
-  color: var(--color-teal) !important;
-  font-family: var(--font-mono);
-  font-size: 0.72rem !important;
-  letter-spacing: 0.14em;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.experience-card__meta {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin: 0.75rem 0 1rem;
-}
-
-.experience-card__period {
-  color: var(--color-muted) !important;
-  font-family: var(--font-mono);
-  font-size: 0.78rem !important;
-  letter-spacing: 0.12em;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.experience-card__status {
-  background: rgba(0, 127, 134, 0.08);
-  border: 1px solid rgba(0, 127, 134, 0.28);
-  color: var(--color-teal);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  padding: 0.25rem 0.45rem;
-  text-transform: uppercase;
-}
-
-.experience-card h3 {
-  margin-bottom: 0;
-  margin-top: 0.35rem;
-}
-
-.experience-card__scope {
-  margin: 0;
-}
-
-.experience-card__bullets {
-  color: var(--color-muted);
-  display: grid;
-  gap: 0.5rem;
-  margin: 1rem 0 0;
-  padding-left: 1.2rem;
-}
-
-.experience-card__bullets li {
-  line-height: 1.55;
-}
-
-.experience-card__footer {
-  display: grid;
-  gap: 1rem;
-  margin-top: auto;
-  padding-top: 1.25rem;
-}
-
-.experience-card__link {
-  justify-self: start;
-}
-
-/* Education */
-
-.about-education {
-  border-top: 1px solid var(--color-line);
-  min-height: auto;
-}
-
-.about-education--continued {
-  border-top: none;
-  padding-top: 0;
-}
-
-.about-education h2 {
-  font-size: clamp(1.4rem, 2.5vw, 2rem) !important;
-  max-width: 720px;
-}
-
-.about-coursework {
-  border-left: 2px solid var(--color-teal);
-  margin-top: 2rem;
-  padding-left: 1rem;
-}
-
-.about-coursework__label {
-  color: var(--color-muted) !important;
-  font-family: var(--font-mono);
-  font-size: 0.72rem !important;
-  letter-spacing: 0.22em;
-  margin-bottom: 0.75rem;
-  text-transform: uppercase;
-}
-
-/* Skills */
-
-.about-skills {
-  border-top: 1px solid var(--color-line);
-  min-height: auto;
-}
-
-.skill-grid {
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.skill-group__label {
-  align-items: center;
-  color: var(--color-muted) !important;
-  display: flex;
-  font-family: var(--font-mono);
-  font-size: 0.72rem !important;
-  gap: 0.5rem;
-  letter-spacing: 0.22em;
-  margin-bottom: 0.75rem;
-  text-transform: uppercase;
-}
-
-.skill-group__icon {
-  color: var(--color-teal);
-  flex: 0 0 auto;
 }
 
 @keyframes fade-in-up {
@@ -5247,23 +4832,11 @@ main {
   margin: 1rem 0 0;
 }
 
-.what-i-build__grid,
-.principle-grid {
-  display: grid;
-  gap: 1rem;
-}
-
 .what-i-build__grid {
   gap: 0.75rem;
 }
 
-.principle-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 2rem;
-}
-
-.what-i-build__item,
-.principle-grid article {
+.what-i-build__item {
   border-top: 1px solid var(--color-line);
 }
 
@@ -5326,10 +4899,6 @@ main {
 
 .what-i-build__item:hover .what-i-build__proof {
   color: var(--color-ink);
-}
-
-.principle-grid p {
-  color: var(--color-muted);
 }
 
 @media (min-width: 768px) {
@@ -5958,16 +5527,6 @@ main {
   color: var(--color-white);
 }
 
-.about-principles,
-.about-currently-learning,
-.about-cta {
-  border-top: 1px solid var(--color-line);
-}
-
-.about-cta h2 {
-  max-width: 980px;
-}
-
 .site-footer__sitemap {
   display: grid;
   gap: 1.5rem;
@@ -6165,9 +5724,7 @@ main {
   .debug-log-section,
   .case-study-hero,
   .case-study-flow,
-  .case-study-visual,
-  .content-page__grid,
-  .about-hero__grid {
+  .case-study-visual {
     grid-template-columns: 1fr;
   }
 
@@ -6181,27 +5738,12 @@ main {
     position: static;
   }
 
-  .about-portrait {
-    order: -1;
-  }
-
-  .about-portrait__frame {
-    max-width: 240px;
-  }
-
-  .photo-row {
-    grid-template-columns: 1fr;
-  }
-
   .hero-proof-strip,
   .case-study-grid,
   .case-study-index-tools,
   .case-study-deep-dives__grid,
   .case-study-code__grid,
-  .case-study-gallery__grid,
-  .principle-grid,
-  .experience-grid,
-  .skill-grid {
+  .case-study-gallery__grid {
     grid-template-columns: 1fr;
   }
 
