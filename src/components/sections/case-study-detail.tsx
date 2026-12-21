@@ -18,6 +18,7 @@ import { CaseStudyTag } from "@/components/ui/case-study-tag";
 import type { CaseStudy } from "@/content/case-studies";
 import { routes } from "@/lib/routes";
 import { CaseStudyVisualArtifact } from "./case-study-visual-artifact";
+import styles from "./case-study-detail.module.css";
 
 type CaseStudyDetailProps = {
   study: CaseStudy;
@@ -114,7 +115,7 @@ function ReBalanceEvidence() {
           <p className="section-label">Architecture and calibration</p>
           <h2>Raw pressure becomes a calmer correction cue.</h2>
         </div>
-        <p className="section-heading__credibility">
+        <p className={styles.sectionIntro}>
           The system keeps the debugging signal visible while separating it from
           the feedback a patient should act on.
         </p>
@@ -352,13 +353,15 @@ function CaseStudyProofModule({ slug }: { slug: CaseStudy["slug"] }) {
 }
 
 export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
-  return (
+  const folio = study.slug === "rebalance";
+  const sectionIntro = folio ? styles.sectionIntro : "section-heading__credibility";
+  const content = (
     <>
       <section className="case-study-hero content-page">
         <div className="case-study-hero__copy">
           <p className="section-label">{study.label}</p>
           <h1>{study.title}</h1>
-          <p className="case-study-hero__thesis">{study.thesis}</p>
+          <p className={folio ? styles.thesis : "case-study-hero__thesis"}>{study.thesis}</p>
           <p className="case-study-hero__contribution">
             <strong>My contribution</strong> {study.ownership.summary}
           </p>
@@ -441,7 +444,7 @@ export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
             <p className="section-label">Project artifacts</p>
             <h2>Evidence you can see.</h2>
           </div>
-          <p className="section-heading__credibility">
+          <p className={sectionIntro}>
             Real project media appears where available, with placeholder cards only where sanitized screenshots are still needed.
           </p>
         </div>
@@ -457,7 +460,7 @@ export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
         <div className="case-study-deep-dives__grid">
           {study.deepDives.map((deepDive) => (
             <article className="case-study-deep-dive" key={deepDive.title}>
-              <p className="case-study-deep-dive__kicker">{deepDive.kicker}</p>
+              <p className={folio ? "section-label" : "case-study-deep-dive__kicker"}>{deepDive.kicker}</p>
               <h2>{deepDive.title}</h2>
               <p>{deepDive.body}</p>
               <ul>
@@ -479,7 +482,7 @@ export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
             <p className="section-label">Code evidence</p>
             <h2>Short excerpts that show the design choices.</h2>
           </div>
-          <p className="section-heading__credibility">
+          <p className={sectionIntro}>
             Snippets are trimmed for readability and paired with the source file they came from.
           </p>
         </div>
@@ -493,7 +496,7 @@ export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
                 </div>
                 <span>{highlight.language}</span>
               </div>
-              <pre>
+              <pre tabIndex={folio ? 0 : undefined}>
                 <code>{highlight.code}</code>
               </pre>
               <p>{highlight.explanation}</p>
@@ -515,4 +518,6 @@ export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
       </section>
     </>
   );
+
+  return folio ? <article className={styles.folio}>{content}</article> : content;
 }

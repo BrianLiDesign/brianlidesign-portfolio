@@ -180,6 +180,30 @@ test("visible homepage links and buttons are at least 24 x 24 px", async ({ page
   }
 });
 
+test("ReBalance evidence remains reachable with reduced motion at 320px", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize(viewports.short);
+  await open(page, "/case-studies/rebalance");
+  const main = page.getByRole("main");
+  const signal = main.getByRole("img", { name: "Raw pressure to calibrated cue" });
+  const bars = signal.locator(".case-visual__signal span");
+  await expect(bars).toHaveCount(10);
+  await expect(bars.first()).toHaveCSS("animation-name", "none");
+  const excerpt = main.locator("pre").first();
+  await tabTo(excerpt);
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => excerpt.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  const link = main.locator('a[href="#project-artifacts"]');
+  await tabTo(link);
+  await expect(link).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#project-artifacts$/);
+  const gallery = main.locator("#project-artifacts");
+  await expect(gallery.getByRole("img")).toHaveCount(5);
+  await expect(gallery).toBeInViewport();
+  await expectNoViolations(page, "ReBalance evidence at 320px", "main");
+});
+
 test("KERES case-study evidence remains keyboard operable at 320px", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize(viewports.short);

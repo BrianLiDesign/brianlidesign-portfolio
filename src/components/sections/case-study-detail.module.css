@@ -1,0 +1,415 @@
+.folio {
+  background: var(--color-paper);
+  color: var(--color-copy);
+  font: 400 1.0625rem/1.55 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.folio > :global(.content-page) {
+  max-width: none;
+  min-height: auto;
+  padding: var(--space-section) var(--space-gutter);
+}
+
+.folio > section + section {
+  border-top: var(--rule);
+}
+
+.folio > section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.folio :is(h1, h2, h3) {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.folio :global(.case-study-hero) h1 {
+  font-size: var(--type-title);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.folio h2 {
+  font-size: var(--type-heading);
+}
+
+.folio h3 {
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+}
+
+.folio :global(.content-page) p {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.folio p:global(.section-label),
+.folio :global(.case-study-fact-panel) dt,
+.folio :global(.before-after-grid) span {
+  color: var(--color-accent);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.folio p:global(.section-label) {
+  margin: 0 0 var(--space-unit);
+}
+
+.folio :global(.case-study-hero),
+.folio :global(.case-study-visual) {
+  align-items: start;
+  gap: var(--space-gap);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.folio :global(.case-study-hero__copy) {
+  grid-row: auto;
+}
+
+.folio :global(.case-study-hero__copy) .thesis {
+  color: var(--color-ink);
+  font: 400 clamp(1.125rem, 1.9vw, 1.375rem)/1.55 var(--font-story);
+  margin: var(--space-unit) 0 var(--space-gap);
+  max-width: 48ch;
+}
+
+.folio :global(.case-study-hero__copy) > p:not(.thesis, :global(.section-label)) {
+  margin: 0 0 var(--space-unit);
+}
+
+.folio :global(.case-study-hero__contribution) {
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-unit);
+}
+
+.folio :global(.case-study-proof-strip) {
+  gap: var(--space-unit);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: var(--space-gap) var(--space-unit);
+}
+
+.folio :global(.case-study-proof-strip) span {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule);
+  color: var(--color-accent);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  letter-spacing: normal;
+  min-height: auto;
+  padding: var(--space-unit) 0 0;
+  text-transform: none;
+}
+
+.folio :global(.case-study-hero__actions) {
+  gap: var(--space-unit);
+  margin-top: var(--space-gap);
+}
+
+.folio :global(.case-study-hero__actions .button) {
+  font: 500 0.875rem/1.4 var(--font-mono);
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+}
+
+.folio :global(.case-study-hero__actions .button):first-child {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.folio :global(.case-study-hero__actions .button):first-child:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.folio :global(.case-study-fact-panel) {
+  background: var(--color-paper-strong);
+  border: var(--rule);
+  box-shadow: none;
+  display: grid;
+  gap: var(--space-unit) var(--space-gap);
+  grid-column: 1 / -1;
+  grid-template-areas:
+    "ownership label"
+    "ownership details"
+    "ownership tags";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: var(--space-gap);
+}
+
+.folio :global(.case-study-ownership) {
+  align-content: start;
+  border: 0;
+  gap: 0;
+  grid-area: ownership;
+  margin: 0;
+  padding: 0;
+}
+
+.folio :global(.case-study-fact-panel) > p {
+  grid-area: label;
+  margin: 0;
+}
+
+.folio :global(.case-study-fact-panel) dl {
+  gap: var(--space-unit);
+  grid-area: details;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.folio :global(.case-study-fact-panel) :global(.tag-list) {
+  grid-area: tags;
+}
+
+.folio :global(.case-study-fact-panel) dl > div,
+.folio :global(.case-study-ownership) li {
+  border: 0;
+  border-top: var(--rule);
+  padding: var(--space-unit) 0 0;
+}
+
+.folio :global(.case-study-ownership) li,
+.folio :global(.case-study-fact-panel) dd {
+  color: var(--color-copy);
+  font: 400 0.9375rem/1.55 var(--font-sans);
+}
+
+.folio :global(.section-heading) {
+  gap: var(--space-gap);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  margin-bottom: var(--space-gap);
+}
+
+.sectionIntro {
+  margin: 0;
+  max-width: 43ch;
+}
+
+.folio :global(.case-study-flow) {
+  gap: var(--space-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.folio :global(.case-study-flow__steps),
+.folio :global(.system-diagram) {
+  gap: var(--space-unit);
+}
+
+.folio :is(:global(.case-study-flow__steps), :global(.system-diagram)) li {
+  background: var(--color-paper-strong);
+  border: var(--rule);
+  color: var(--color-ink);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  letter-spacing: normal;
+  min-height: auto;
+  padding: var(--space-unit);
+  text-transform: none;
+}
+
+.folio :global(.case-study-flow__steps) li {
+  align-items: start;
+  gap: var(--space-unit);
+  grid-template-rows: auto auto 1fr;
+}
+
+.folio :global(.case-study-flow__steps) li::after {
+  content: none;
+}
+
+.folio :global(.system-diagram) li:not(:last-child)::after {
+  background: var(--color-accent);
+  right: calc(-1 * var(--space-unit));
+  width: var(--space-unit);
+}
+
+.folio :global(.before-after-grid) {
+  gap: var(--space-gap);
+}
+
+.folio :global(.before-after-grid) article {
+  background: var(--color-paper-strong);
+  border: var(--rule);
+  padding: var(--space-gap);
+}
+
+.folio :global(.before-after-grid) h3 {
+  margin-top: var(--space-unit);
+}
+
+.folio :global(.before-after-grid) p {
+  margin: var(--space-unit) 0 0;
+}
+
+.folio :global(.case-study-gallery__grid) {
+  gap: var(--space-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.folio :global(.case-study-media) {
+  align-content: start;
+  background: var(--color-paper-strong);
+  border: var(--rule);
+  gap: var(--space-unit);
+  padding: var(--space-unit);
+}
+
+.folio :global(.case-study-media) img {
+  object-fit: contain;
+}
+
+.folio :global(.case-study-media) figcaption {
+  font: 400 var(--type-label)/1.5 var(--font-mono);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.folio :global(.case-study-deep-dives__grid) {
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.folio :global(.case-study-deep-dive) {
+  border-top: var(--rule);
+  display: grid;
+  gap: var(--space-unit) var(--space-gap);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  padding-block: var(--space-gap);
+}
+
+.folio :global(.case-study-deep-dive) h2 {
+  font-size: var(--type-project);
+  margin: 0;
+}
+
+.folio :global(.case-study-deep-dive) > :global(.section-label) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.folio :global(.case-study-deep-dive) > :not(h2, :global(.section-label)) {
+  grid-column: 2;
+  margin: 0;
+}
+
+.folio :is(:global(.case-study-deep-dive), :global(.case-study-outcome)) li {
+  border-color: var(--color-accent);
+  color: var(--color-copy);
+  font: 400 1rem/1.55 var(--font-sans);
+}
+
+.folio :global(.case-study-context-links) a {
+  min-height: 44px;
+}
+
+.folio :global(.case-study-context-links) a span {
+  color: var(--color-accent);
+}
+
+.folio :global(.case-study-context-links) a:hover span,
+.folio :global(.case-study-code-card .case-study-context-links) a span {
+  color: inherit;
+}
+
+.folio :global(.case-study-code-card .case-study-context-links) a {
+  border-color: var(--color-muted);
+  color: var(--color-white);
+}
+
+.folio :global(.case-study-code-card .case-study-context-links) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.folio :global(.case-visual--rebalance) {
+  background: var(--color-paper-strong);
+  box-shadow: none;
+}
+
+.folio :global(.case-visual__pipeline) :is(span, strong) {
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.folio :global(.case-study-code__grid) {
+  gap: var(--space-gap);
+}
+
+.folio :global(.case-study-code-card) h3 {
+  color: var(--color-white);
+}
+
+.folio :global(.case-study-outcome) {
+  background: var(--color-paper-strong);
+}
+
+.folio :global(.case-study-outcome) ul {
+  max-width: 68ch;
+}
+
+.folio :global(.case-study-outcome) :global(.case-study-outcome__reflection) {
+  border: 0;
+  font: 400 clamp(1.125rem, 1.9vw, 1.375rem)/1.55 var(--font-story);
+  margin: var(--space-gap) 0 0;
+  max-width: 62ch;
+  padding: 0;
+}
+
+.folio :focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.folio :global(.case-study-code-card) :focus-visible {
+  outline-color: var(--color-white);
+}
+
+@media (max-width: 980px) {
+  .folio :global(.case-study-hero),
+  .folio :global(.case-study-visual),
+  .folio :global(.section-heading) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folio :global(.case-study-flow__steps),
+  .folio :global(.system-diagram) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .folio :global(.case-study-fact-panel) {
+    grid-template-areas: "ownership" "label" "details" "tags";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folio :global(.case-study-fact-panel) > p {
+    margin-top: var(--space-unit);
+  }
+
+  .folio :global(.case-study-flow__steps),
+  .folio :global(.system-diagram) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .folio :global(.case-study-gallery__grid),
+  .folio :global(.case-study-deep-dive) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folio :global(.case-study-deep-dive) > :not(h2, :global(.section-label)) {
+    grid-column: 1;
+  }
+
+  .folio :global(.case-study-hero__actions .button) {
+    padding-inline: 0.75rem;
+  }
+}
