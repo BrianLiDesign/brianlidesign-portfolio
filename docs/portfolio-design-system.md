@@ -4,7 +4,11 @@ The homepage pairs a personal introduction with a project index. Each row gives 
 
 ## Scope
 
-[HomePage](../src/app/page.tsx) imports [portfolio.css](../src/styles/portfolio.css) and sets the `portfolio` class on its wrapper to opt into the folio theme. [About](../src/app/about/page.tsx) uses the same role tokens through its [CSS Module](../src/app/about/about.module.css), with display type for headings, Georgia for the personal story, and ruled rows for experience. The [Case Studies index](../src/app/case-studies/page.tsx) uses those roles in its [CSS Module](../src/components/sections/case-study-grid.module.css), with project titles and roles on the left and technical previews on the right. Rows stack at 560px and below. Project detail pages keep the notebook treatment. Tokens are defined in [tokens.css](../src/styles/tokens.css). See [ADR-0004](adr/0004-page-themes-over-one-foundation.md). The shared header, menu, contact block and footer live in [globals.css](../src/styles/globals.css).
+[HomePage](../src/app/page.tsx) imports [portfolio.css](../src/styles/portfolio.css) and sets the `portfolio` class on its wrapper to opt into the folio theme. [About](../src/app/about/page.tsx) uses the same role tokens through its [CSS Module](../src/app/about/about.module.css), with display type for headings, Georgia for the personal story, and ruled rows for experience. The [Case Studies index](../src/app/case-studies/page.tsx) uses those roles in its [CSS Module](../src/components/sections/case-study-grid.module.css), with project titles and roles on the left and technical previews on the right. Rows stack at 560px and below.
+
+The [KERES case study](../src/components/keres/keres-case-study.tsx) uses the folio roles in its [CSS Module](../src/components/keres/keres-case-study.module.css). The introduction pairs with the existing replay, followed by ruled contribution and deep-dive rows. The module styles the evidence controls on this route. Other project detail pages use the notebook treatment.
+
+Tokens are defined in [tokens.css](../src/styles/tokens.css). See [ADR-0004](adr/0004-page-themes-over-one-foundation.md). The shared header, menu, contact block and footer live in [globals.css](../src/styles/globals.css).
 
 Current homepage order: **HeroSection** (introduction and the **ProofChips** project index) → **FlagshipKeres** → **CommunityBridge** → **HowIWork** → **DebugLogTeaser**, then the shared contact block and footer.
 

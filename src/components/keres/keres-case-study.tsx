@@ -5,20 +5,21 @@ import { routes } from "@/lib/routes";
 import { KeresArchitectureExplorer } from "./keres-architecture-explorer";
 import { KeresFormationExplorer } from "./keres-formation-explorer";
 import { KeresReplay } from "./keres-replay";
+import styles from "./keres-case-study.module.css";
 
 const contributionIcons = [Network, RadioTower, Database, Boxes] as const;
 
 export function KeresCaseStudy() {
   return (
-    <article className="keres-page">
-      <section className="keres-hero content-page content-page--wide">
-        <div className="keres-hero__copy">
+    <article className={styles.page}>
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
           <h1>{keresProject.title}</h1>
-          <p className="keres-hero__meta">
+          <p className={styles.meta}>
             {keresProject.organization} · {keresProject.role} · {keresProject.period}
           </p>
-          <p className="keres-hero__thesis">{keresProject.thesis}</p>
-          <div className="keres-hero__actions" aria-label="KERES case-study actions" role="group">
+          <p className={styles.thesis}>{keresProject.thesis}</p>
+          <div className={styles.actions} aria-label="KERES case-study actions" role="group">
             <ButtonLink href="#architecture" variant="primary">
               Explore the system
             </ButtonLink>
@@ -26,7 +27,7 @@ export function KeresCaseStudy() {
               Download resume
             </ButtonLink>
           </div>
-          <dl className="keres-hero__status">
+          <dl className={styles.summary}>
             {keresProject.summary.map((item) => (
               <div key={item.label}>
                 <dt>{item.label}</dt>
@@ -38,17 +39,17 @@ export function KeresCaseStudy() {
         <KeresReplay />
       </section>
 
-      <section className="keres-scope content-page content-page--wide">
-        <div className="section-heading">
+      <section className={styles.section}>
+        <div className={styles.sectionHeading}>
           <div>
-            <p className="section-label">Scope and boundary</p>
+            <p className={styles.label}>Scope and boundary</p>
             <h2>A research platform, not a deployed system.</h2>
           </div>
-          <p className="section-heading__credibility">
+          <p className={styles.sectionIntro}>
             The public case study separates implemented software from long-term concepts and unvalidated runtime paths.
           </p>
         </div>
-        <div className="keres-scope__grid">
+        <div className={styles.scope}>
           <section>
             <h3>What the prototype investigated</h3>
             <ul>
@@ -64,10 +65,10 @@ export function KeresCaseStudy() {
         </div>
       </section>
 
-      <section className="keres-contributions content-page content-page--wide">
-        <p className="section-label">What I worked on</p>
+      <section className={styles.section}>
+        <p className={styles.label}>What I worked on</p>
         <h2>I worked across the system boundaries.</h2>
-        <div className="keres-contributions__grid">
+        <div className={styles.contributions}>
           {keresProject.contributions.map((contribution, index) => {
             const Icon = contributionIcons[index];
             return (
@@ -81,22 +82,22 @@ export function KeresCaseStudy() {
         </div>
       </section>
 
-      <section className="keres-architecture-section content-page content-page--wide" id="architecture">
-        <div className="section-heading">
+      <section className={styles.section} id="architecture">
+        <div className={styles.sectionHeading}>
           <div>
-            <p className="section-label">System architecture</p>
+            <p className={styles.label}>System architecture</p>
             <h2>Simulation, coordination, control, and evidence stay connected.</h2>
           </div>
-          <p className="section-heading__credibility">
+          <p className={styles.sectionIntro}>
             Select a stage to see its responsibility. Teal marks the software path Brian helped build, integrate, or harden.
           </p>
         </div>
         <KeresArchitectureExplorer />
       </section>
 
-      <section className="keres-scale content-page content-page--wide">
-        <p className="section-label">Engineering scale</p>
-        <div className="keres-scale__grid" role="list">
+      <section className={styles.section}>
+        <p className={styles.label}>Engineering scale</p>
+        <div className={styles.metrics} role="list">
           {keresProject.metrics.map((metric) => (
             <div key={metric.label} role="listitem">
               <strong>{metric.value}</strong>
@@ -104,14 +105,14 @@ export function KeresCaseStudy() {
             </div>
           ))}
         </div>
-        <p className="keres-scale__note">
+        <p className={styles.note}>
           The 126 figure describes implemented coordination × formation × threat-profile configuration space before seeds, swarm sizes, or flight backends. It is not a claim that every combination was validated in the full Isaac, Pegasus, and PX4 runtime.
         </p>
       </section>
 
-      <section className="keres-experiment content-page content-page--wide">
+      <section className={`${styles.section} ${styles.experiment}`}>
         <div>
-          <p className="section-label">Formation explorer</p>
+          <p className={styles.label}>Formation explorer</p>
           <h2>Compare the geometry without turning it into spectacle.</h2>
           <p>
             Formation families were interchangeable experiment inputs. The useful question was how geometry changed coordination behavior under controlled scenarios.
@@ -120,9 +121,9 @@ export function KeresCaseStudy() {
         <KeresFormationExplorer />
       </section>
 
-      <section className="keres-deep-dives content-page content-page--wide">
-        <p className="section-label">Technical deep dives</p>
-        <div className="keres-deep-dives__grid">
+      <section className={styles.section}>
+        <p className={styles.label}>Technical deep dives</p>
+        <div className={styles.deepDives}>
           {keresProject.deepDives.map((deepDive) => (
             <article key={deepDive.index}>
               <span>{deepDive.index}</span>
@@ -133,9 +134,9 @@ export function KeresCaseStudy() {
         </div>
       </section>
 
-      <section className="keres-verification content-page content-page--wide">
+      <section className={`${styles.section} ${styles.verification}`}>
         <div>
-          <p className="section-label">Verification approach</p>
+          <p className={styles.label}>Verification approach</p>
           <h2>Most logic stayed testable without the GPU simulator.</h2>
         </div>
         <ol>
@@ -148,8 +149,8 @@ export function KeresCaseStudy() {
         </ol>
       </section>
 
-      <section className="keres-result content-page content-page--compact">
-        <p className="section-label">Result</p>
+      <section className={`${styles.section} ${styles.result}`}>
+        <p className={styles.label}>Result</p>
         <h2>From concept to measurable experiments.</h2>
         <p>
           KERES finished the internship as a simulation prototype with a broader software foundation than the initial concept. It could compare several coordination strategies and formations, execute high-level commands through PX4-backed simulated vehicles, record structured experiment evidence, and replay mission behavior for analysis.

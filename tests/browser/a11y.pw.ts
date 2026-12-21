@@ -180,6 +180,40 @@ test("visible homepage links and buttons are at least 24 x 24 px", async ({ page
   }
 });
 
+test("KERES case-study evidence remains keyboard operable at 320px", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize(viewports.short);
+  await open(page, "/case-studies/keres");
+  const main = page.getByRole("main");
+  const replay = main.getByRole("group", { name: "Simulation trace phases" });
+  const phases = replay.getByRole("button");
+  await expect(phases).toHaveCount(6);
+  const nextPhase = phases.nth(1);
+  await tabTo(nextPhase);
+  await page.keyboard.press("Space");
+  await expect(nextPhase).toHaveAttribute("aria-pressed", "true");
+  await main.getByRole("button", { name: "Replay simulation trace" }).press("Enter");
+  await expect(phases.first()).toHaveAttribute("aria-pressed", "true");
+
+  await main.getByRole("link", { name: "Explore the system" }).press("Enter");
+  await expect(page).toHaveURL(/#architecture$/);
+  const architecture = main.getByRole("list", { name: "KERES system architecture" });
+  const stages = architecture.getByRole("button");
+  await expect(stages).toHaveCount(7);
+  const stage = stages.nth(1);
+  await stage.press("Space");
+  await expect(stage).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#architecture [aria-live] strong")).toHaveText(await stage.locator("strong").innerText());
+
+  const formations = main.getByRole("group", { name: "Formation family" }).getByRole("button");
+  await expect(formations).toHaveCount(6);
+  const initialSchematic = await main.getByRole("img", { name: /formation schematic/ }).getAttribute("aria-label");
+  await formations.nth(1).press("Enter");
+  await expect(formations.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(main.getByRole("img", { name: /formation schematic/ })).not.toHaveAttribute("aria-label", initialSchematic ?? "");
+  await expectNoViolations(page, "KERES evidence at 320px", "main");
+});
+
 test("reduced motion: replay is manual, phases select, Reset announces", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize(viewports.mobile);
