@@ -56,6 +56,26 @@ test.describe("homepage", () => {
   });
 });
 
+test("Spontus preview labels fit at narrow widths and across the index breakpoint", async ({ page }) => {
+  await page.setViewportSize(viewports.short);
+  await openStable(page, "/case-studies");
+  const preview = page.getByRole("img", { name: "Marketplace trust pipeline artifact" });
+  for (const width of [320, 390, 560, 561, 640]) {
+    await page.setViewportSize({ width, height: viewports.short.height });
+    for (const name of ["team", "sponsor", "verify", "listing", "review"]) {
+      const label = preview.getByText(name, { exact: true });
+      const fits = await label.evaluate((cell) => {
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        const lines = range.getClientRects();
+        const bounds = cell.getBoundingClientRect();
+        return lines.length === 1 && lines[0].left >= bounds.left && lines[0].right <= bounds.right;
+      });
+      expect(fits, `${name} should fit on one line at ${width}px`).toBe(true);
+    }
+  }
+});
+
 // Smoke coverage so shared-style cleanup on the homepage cannot silently change other routes.
 const otherRoutes = [
   "/about", "/case-studies", "/case-studies/keres", "/case-studies/rebalance", "/case-studies/spontus",

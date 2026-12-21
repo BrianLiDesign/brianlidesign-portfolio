@@ -1,5 +1,11 @@
 # Design QA
 
+## Case Studies index folio rollout
+
+`/case-studies` now uses the homepage’s role tokens for typography, spacing, focus rings, and ruled project rows. The index retains all existing project copy, links, technical previews and seven filters. The export comparison found identical metadata and sitemap bytes. The project rows stack on narrow screens, and the Start here list uses one column at 320px to keep its descriptions readable.
+
+Checked nine browser widths from 320px to 1920px with a visible scrollbar and no horizontal overflow. The new Playwright check verifies each filter by keyboard, reset to All, and navigation from a filtered result. The scoped accessibility scan includes the index content. The original screenshot comparison found differences only in the desktop and mobile index captures, so those are the only baselines updated.
+
 ## About folio rollout
 
 `/about` uses the homepage role tokens through a page-specific CSS Module. The introduction uses the display type and existing portrait. The personal story uses the folio serif, and work and leadership entries use ruled rows. The exported page retains the same body text, heading levels, image descriptions and links.

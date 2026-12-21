@@ -57,6 +57,7 @@ The test clock starts one minute before its pause target to allow for browser st
 | Menu opens with Enter, each Tab and Shift+Tab reaches the expected link and wraps, Escape restores focus | Yes |
 | Skip link is the first tab stop and moves focus to main content | Yes |
 | At 320 × 568, email, Case studies, and the portfolio résumé are visible, and the project link opens the index | Yes |
+| At 320 × 568, the case-study index passes a scoped axe scan and keyboard filtering keeps the correct results, focus and detail links | Yes |
 | Keyboard focus indicator on each project row, View replay and the debug link | Yes |
 | Interactive targets at least 24 × 24 px (WCAG 2.5.8) at 1280 and 320 | Yes |
 | Reduced motion: replay is manual, phases select by keyboard, Reset returns to formation and announces it | Yes |

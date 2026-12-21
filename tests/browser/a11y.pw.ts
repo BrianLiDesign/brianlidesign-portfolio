@@ -50,6 +50,43 @@ test("desktop homepage has no detectable WCAG A/AA violations", async ({ page })
   await expectNoViolations(page, "desktop 1280");
 });
 
+test("case-study index filters keep their project links and keyboard focus", async ({ page }) => {
+  await page.setViewportSize(viewports.short);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "/case-studies");
+  const filters = page.getByRole("group", { name: "Filter case studies" });
+  const rows = page.getByRole("main").getByRole("heading", { level: 2 });
+  const expected = {
+    All: ["KERES", "ReBalance", "Spontus", "Flip That Digit", "Operation Surf", "Vybe Tutor"],
+    Systems: ["KERES"],
+    Hardware: ["ReBalance"],
+    Embedded: ["KERES", "ReBalance", "Flip That Digit"],
+    Backend: ["Spontus", "Operation Surf", "Vybe Tutor"],
+    Product: ["Spontus"],
+    Community: ["Operation Surf"],
+  };
+
+  await expect(rows).toHaveText(expected.All);
+  await expectNoViolations(page, "case studies at 320", "#case-studies");
+  await tabTo(filters.getByRole("button", { name: "All", exact: true }));
+  for (const [filter, titles] of Object.entries(expected).slice(1)) {
+    const button = filters.getByRole("button", { name: filter, exact: true });
+    await page.keyboard.press("Tab");
+    await expect(button).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(filters.locator('[aria-pressed="true"]')).toHaveCount(1);
+    await expect(rows).toHaveText(titles);
+  }
+  await filters.getByRole("button", { name: "All", exact: true }).click();
+  await expect(rows).toHaveText(expected.All);
+  await filters.getByRole("button", { name: "Community", exact: true }).click();
+  await page.getByRole("main").getByRole("link").filter({
+    has: page.getByRole("heading", { name: "Operation Surf", exact: true }),
+  }).click();
+  await expect(page).toHaveURL(/\/case-studies\/operation-surf$/);
+});
+
 test("narrow mobile homepage has no detectable violations", async ({ page }) => {
   await page.setViewportSize(viewports.short);
   await open(page);

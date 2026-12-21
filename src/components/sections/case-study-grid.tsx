@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 import { trackCaseStudyOpen } from "@/lib/analytics-events";
 import { projects } from "@/content/projects";
-import { Card } from "@/components/ui/card";
 import { CaseStudyTag } from "@/components/ui/case-study-tag";
+import styles from "./case-study-grid.module.css";
 
 type ProjectArtifactProps = {
   slug: string;
@@ -248,16 +248,16 @@ function ProjectArtifact({ slug }: ProjectArtifactProps) {
   if (slug === "spontus") {
     return (
       <div
-        className="project-artifact project-artifact--spontus"
+        className={`project-artifact ${styles.spontusArtifact}`}
         aria-label="Marketplace trust pipeline artifact"
         role="img"
       >
-        <div className="spontus-artifact__nodes">
+        <div className={styles.spontusNodes}>
           {["team", "sponsor", "verify", "listing", "review"].map((node) => (
             <span key={node}>{node}</span>
           ))}
         </div>
-        <div className="spontus-artifact__rails" aria-hidden="true">
+        <div className={styles.spontusRails} aria-hidden="true">
           <i />
           <i />
         </div>
@@ -296,28 +296,23 @@ export function CaseStudyGrid({
       : projects.filter((project) => project.categories.includes(activeFilter));
 
   return (
-    <section className="case-studies-section" id="case-studies">
-      <div className="section-heading">
-        <div>
-          <h1>Case studies</h1>
-        </div>
-        <div className="section-heading__copy">
-          <p>
-            Browse by discipline to see my role, technical decisions, and
-            evidence from each project.
-          </p>
-        </div>
+    <section className={styles.index} id="case-studies" aria-labelledby="case-studies-heading">
+      <div className={styles.intro}>
+        <h1 id="case-studies-heading">Case studies</h1>
+        <p>
+          Browse by discipline to see my role, technical decisions, and
+          evidence from each project.
+        </p>
       </div>
-      <div className="case-study-index-tools">
+      <div className={styles.tools}>
         <div
-          className="case-study-filters"
+          className={styles.filters}
           aria-label="Filter case studies"
           role="group"
         >
           {filters.map((filter) => (
             <button
               aria-pressed={activeFilter === filter}
-              className={activeFilter === filter ? "is-active" : ""}
               key={filter}
               onClick={() => setActiveFilter(filter)}
               type="button"
@@ -326,7 +321,7 @@ export function CaseStudyGrid({
             </button>
           ))}
         </div>
-        <aside className="reading-order" aria-label="Recommended reading order">
+        <aside className={styles.readingOrder} aria-label="Recommended reading order">
           <p>Start here</p>
           <ol>
             {recommendedReading.map((item) => (
@@ -340,35 +335,37 @@ export function CaseStudyGrid({
           </ol>
         </aside>
       </div>
-      <div className="case-study-grid">
+      <div className={styles.projectList}>
         {visibleProjects.map((project, index) => (
           <Link
-            className="case-study-card__link-wrapper"
+            className={styles.projectLink}
             href={project.href}
             key={project.slug}
             onClick={() => trackCaseStudyOpen(project.slug, trackLocation)}
           >
-            <Card
-              className={`case-study-card case-study-card--${project.slug}`}
-            >
-              <span className="case-study-card__file-number">
-                case file {String(index + 1).padStart(2, "0")}
-              </span>
-              <p className="case-study-card__label">{project.label}</p>
-              <p className="case-study-card__maturity">{project.maturity}</p>
-              <ProjectArtifact slug={project.slug} />
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-              <p className="case-study-card__role">Role: {project.role}</p>
-              <p className="case-study-card__evidence">{project.evidence}</p>
-              <p className="case-study-card__note">note: {project.note}</p>
-              <span className="case-study-card__cta">View case study</span>
-              <div className="tag-list">
-                {project.tags.map((tag) => (
-                  <CaseStudyTag key={tag} label={tag} />
-                ))}
+            <article className={styles.project}>
+              <div className={styles.copy}>
+                <div className={styles.fileMeta}>
+                  <span>case file {String(index + 1).padStart(2, "0")}</span>
+                  <p>{project.label}</p>
+                </div>
+                <h2>{project.title}</h2>
+                <p className={styles.role}>Role: {project.role}</p>
+                <p>{project.summary}</p>
+                <p className={styles.evidence}>{project.evidence}</p>
+                <p className={styles.note}>note: {project.note}</p>
+                <div className={styles.tags}>
+                  {project.tags.map((tag) => (
+                    <CaseStudyTag key={tag} label={tag} />
+                  ))}
+                </div>
               </div>
-            </Card>
+              <div className={styles.artifact}>
+                <p className={styles.maturity}>{project.maturity}</p>
+                <ProjectArtifact slug={project.slug} />
+                <span className={styles.action}>View case study</span>
+              </div>
+            </article>
           </Link>
         ))}
       </div>
