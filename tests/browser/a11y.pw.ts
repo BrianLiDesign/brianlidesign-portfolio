@@ -204,6 +204,32 @@ test("ReBalance evidence remains reachable with reduced motion at 320px", async 
   await expectNoViolations(page, "ReBalance evidence at 320px", "main");
 });
 
+test("Spontus trust evidence fits and remains keyboard reachable at 320px", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize(viewports.short);
+  await open(page, "/case-studies/spontus");
+  const main = page.getByRole("main");
+  expect(await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )).toBe(0);
+  const matrix = main.getByRole("table", { name: "Business risks mapped to technical controls" });
+  await expect(matrix.getByRole("row")).toHaveCount(6);
+  expect(await matrix.evaluate((table) =>
+    table.getBoundingClientRect().right <= document.documentElement.clientWidth,
+  )).toBe(true);
+
+  const pipeline = main.getByRole("img", { name: "Marketplace trust pipeline diagram" });
+  const stages = pipeline.locator(".case-visual__trust-steps span");
+  await expect(stages).toHaveText(["Verification", "Listing", "Application", "Review"]);
+  await expect(stages.first()).toHaveCSS("animation-name", "none");
+
+  const excerpt = main.locator("pre").first();
+  await tabTo(excerpt);
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => excerpt.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await expectNoViolations(page, "Spontus evidence at 320px", "main");
+});
+
 test("KERES case-study evidence remains keyboard operable at 320px", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize(viewports.short);

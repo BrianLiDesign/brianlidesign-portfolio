@@ -96,6 +96,10 @@
   margin-block: var(--space-gap) var(--space-unit);
 }
 
+.folio :global(.case-study-proof-strip):has(> :nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .folio :global(.case-study-proof-strip) span {
   background: transparent;
   border: 0;
@@ -199,11 +203,12 @@
 }
 
 .folio :global(.case-study-flow__steps),
-.folio :global(.system-diagram) {
+.folio :global(.system-diagram),
+.folio :global(.spontus-trust-flow) {
   gap: var(--space-unit);
 }
 
-.folio :is(:global(.case-study-flow__steps), :global(.system-diagram)) li {
+.folio :is(:global(.case-study-flow__steps), :global(.system-diagram), :global(.spontus-trust-flow)) li {
   background: var(--color-paper-strong);
   border: var(--rule);
   color: var(--color-ink);
@@ -224,7 +229,7 @@
   content: none;
 }
 
-.folio :global(.system-diagram) li:not(:last-child)::after {
+.folio :is(:global(.system-diagram), :global(.spontus-trust-flow)) li:not(:last-child)::after {
   background: var(--color-accent);
   right: calc(-1 * var(--space-unit));
   width: var(--space-unit);
@@ -259,6 +264,10 @@
   border: var(--rule);
   gap: var(--space-unit);
   padding: var(--space-unit);
+}
+
+.folio :is(:global(.case-study-media--placeholder), :global(.case-study-media__placeholder)) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .folio :global(.case-study-media) img {
@@ -333,6 +342,30 @@
   box-shadow: none;
 }
 
+.folio :global(.case-visual--spontus) {
+  box-shadow: none;
+  gap: var(--space-unit);
+}
+
+.folio :global(.case-visual__marketplace-sides) {
+  gap: var(--space-unit);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.folio :global(.case-visual__trust-steps) {
+  gap: var(--space-unit);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+}
+
+.folio :is(:global(.case-visual__marketplace-sides), :global(.case-visual__trust-steps)) span {
+  align-content: center;
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  letter-spacing: normal;
+  min-height: 3.25rem;
+  padding: var(--space-unit);
+  text-transform: none;
+}
+
 .folio :global(.case-visual__pipeline) :is(span, strong) {
   font: 500 var(--type-label)/1.5 var(--font-mono);
   letter-spacing: normal;
@@ -372,6 +405,42 @@
   outline-color: var(--color-white);
 }
 
+.riskMatrix {
+  background: var(--color-paper-strong);
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.riskMatrix caption {
+  color: var(--color-accent);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  padding-bottom: var(--space-unit);
+  text-align: left;
+}
+
+.riskMatrix :is(th, td) {
+  border-bottom: var(--rule);
+  padding: var(--space-unit);
+  text-align: left;
+  vertical-align: top;
+}
+
+.riskMatrix th {
+  border-top: var(--rule);
+  color: var(--color-ink);
+}
+
+.riskMatrix th:first-child {
+  width: 38%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio :global(.case-visual__trust-steps) span {
+    animation: none;
+  }
+}
+
 @media (max-width: 980px) {
   .folio :global(.case-study-hero),
   .folio :global(.case-study-visual),
@@ -380,7 +449,8 @@
   }
 
   .folio :global(.case-study-flow__steps),
-  .folio :global(.system-diagram) {
+  .folio :global(.system-diagram),
+  .folio :global(.spontus-trust-flow) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -396,7 +466,8 @@
   }
 
   .folio :global(.case-study-flow__steps),
-  .folio :global(.system-diagram) {
+  .folio :global(.system-diagram),
+  .folio :global(.spontus-trust-flow) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

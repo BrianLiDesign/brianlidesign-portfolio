@@ -4398,32 +4398,18 @@ main {
   overflow-x: auto;
 }
 
-.risk-control-matrix {
-  border: 1px solid var(--color-line);
-  margin: 1rem 0;
-  overflow-x: auto;
-}
-
-.permission-matrix table,
-.risk-control-matrix table {
+.permission-matrix table {
   border-collapse: collapse;
   width: 100%;
 }
 
-.permission-matrix caption,
-.risk-control-matrix caption {
+.permission-matrix caption {
   height: 1px;
   margin: -1px;
   overflow: hidden;
   padding: 0;
   position: absolute;
   width: 1px;
-}
-
-.risk-control-matrix tr {
-  display: grid;
-  grid-template-columns: 0.9fr 1.4fr;
-  min-width: 680px;
 }
 
 .permission-matrix tr {
@@ -4433,9 +4419,7 @@ main {
 }
 
 .permission-matrix th,
-.permission-matrix td,
-.risk-control-matrix th,
-.risk-control-matrix td {
+.permission-matrix td {
   border-bottom: 1px solid var(--color-line);
   border-right: 1px solid var(--color-line);
   font-family: var(--font-mono);
@@ -4444,8 +4428,7 @@ main {
   text-align: left;
 }
 
-.permission-matrix th,
-.risk-control-matrix th {
+.permission-matrix th {
   background: var(--color-black);
   color: var(--color-white);
   text-transform: uppercase;

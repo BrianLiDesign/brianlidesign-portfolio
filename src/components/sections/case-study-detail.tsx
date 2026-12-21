@@ -286,7 +286,7 @@ function SpontusEvidence() {
           <p className="section-label">Marketplace trust system</p>
           <h2>Verification gates turn listings into credible opportunities.</h2>
         </div>
-        <p className="section-heading__credibility">
+        <p className={styles.sectionIntro}>
           The core product work connects business risk to technical controls:
           identity checks, profile completion, verification state, schema
           boundaries, and workflow automation.
@@ -297,25 +297,23 @@ function SpontusEvidence() {
           <li key={step}>{step}</li>
         ))}
       </ol>
-      <div className="risk-control-matrix">
-        <table>
-          <caption>Business risks mapped to technical controls</caption>
-          <thead>
-            <tr>
-              <th scope="col">Business risk</th>
-              <th scope="col">Technical control</th>
+      <table className={styles.riskMatrix}>
+        <caption>Business risks mapped to technical controls</caption>
+        <thead>
+          <tr>
+            <th scope="col">Business risk</th>
+            <th scope="col">Technical control</th>
+          </tr>
+        </thead>
+        <tbody>
+          {riskControls.map(([risk, control]) => (
+            <tr key={risk}>
+              <td>{risk}</td>
+              <td>{control}</td>
             </tr>
-          </thead>
-          <tbody>
-            {riskControls.map(([risk, control]) => (
-              <tr key={risk}>
-                <td>{risk}</td>
-                <td>{control}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
       <div className="implementation-detail-grid">
         {[
           "canonical domain model",
@@ -353,7 +351,7 @@ function CaseStudyProofModule({ slug }: { slug: CaseStudy["slug"] }) {
 }
 
 export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
-  const folio = study.slug === "rebalance";
+  const folio = study.slug === "rebalance" || study.slug === "spontus";
   const sectionIntro = folio ? styles.sectionIntro : "section-heading__credibility";
   const content = (
     <>
