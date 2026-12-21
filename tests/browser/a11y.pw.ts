@@ -185,15 +185,20 @@ test("KERES case-study evidence remains keyboard operable at 320px", async ({ pa
   await page.setViewportSize(viewports.short);
   await open(page, "/case-studies/keres");
   const main = page.getByRole("main");
-  const replay = main.getByRole("group", { name: "Simulation trace phases" });
-  const phases = replay.getByRole("button");
+  const replay = main.getByRole("region", { name: "Abstract KERES simulation trace" });
+  const phases = replay.getByRole("group", { name: "Simulation trace phases" }).getByRole("button");
+  const status = replay.locator("[aria-live]");
   await expect(phases).toHaveCount(6);
+  await expect(status).toHaveAttribute("aria-live", "polite");
+  await expect(status).toHaveText("Current phase: reform.");
   const nextPhase = phases.nth(1);
   await tabTo(nextPhase);
   await page.keyboard.press("Space");
   await expect(nextPhase).toHaveAttribute("aria-pressed", "true");
-  await main.getByRole("button", { name: "Replay simulation trace" }).press("Enter");
+  await expect(status).toHaveText("Current phase: track.");
+  await replay.getByRole("button", { name: "Replay simulation trace" }).press("Enter");
   await expect(phases.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(status).toHaveText("Current phase: formation.");
 
   await main.getByRole("link", { name: "Explore the system" }).press("Enter");
   await expect(page).toHaveURL(/#architecture$/);

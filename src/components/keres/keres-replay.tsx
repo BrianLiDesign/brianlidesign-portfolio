@@ -200,7 +200,7 @@ export function KeresReplay({ variant = "full" }: KeresReplayProps) {
         <p aria-live={flagship && playing ? "off" : "polite"} aria-atomic="true">
           {flagship
             ? `${manual ? "Manual · " : ""}Phase ${phase + 1} of ${phases.length} · ${phases[phase]}`
-            : reducedMotion ? "Reduced motion: final state shown." : `Current phase: ${phases[phase]}.`}
+            : `Current phase: ${phases[phase]}.`}
         </p>
       </div>
     </section>
