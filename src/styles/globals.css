@@ -4378,48 +4378,6 @@ main {
   padding: 0.55rem 0.7rem;
 }
 
-.permission-matrix {
-  border: 1px solid var(--color-line);
-  margin: 1rem 0;
-  overflow-x: auto;
-}
-
-.permission-matrix table {
-  border-collapse: collapse;
-  width: 100%;
-}
-
-.permission-matrix caption {
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
-  width: 1px;
-}
-
-.permission-matrix tr {
-  display: grid;
-  grid-template-columns: 1.2fr repeat(4, 1fr);
-  min-width: 720px;
-}
-
-.permission-matrix th,
-.permission-matrix td {
-  border-bottom: 1px solid var(--color-line);
-  border-right: 1px solid var(--color-line);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.75rem;
-  text-align: left;
-}
-
-.permission-matrix th {
-  background: var(--color-black);
-  color: var(--color-white);
-  text-transform: uppercase;
-}
-
 .data-model-sketch {
   display: grid;
   gap: 0.5rem;

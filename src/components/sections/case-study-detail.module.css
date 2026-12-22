@@ -81,7 +81,7 @@
 
 .folio p:global(.section-label),
 .folio :global(.case-study-fact-panel) dt,
-.folio :global(.before-after-grid) span {
+.folio :is(:global(.before-after-grid), :global(.api-before-after)) span {
   color: var(--color-accent);
   font: 500 var(--type-label)/1.5 var(--font-mono);
   letter-spacing: normal;
@@ -265,11 +265,12 @@
   width: var(--space-unit);
 }
 
-.folio :global(.before-after-grid) {
+.folio :is(:global(.before-after-grid), :global(.api-before-after)) {
   gap: var(--space-gap);
 }
 
-.folio :global(.before-after-grid) article {
+.folio :is(:global(.before-after-grid), :global(.api-before-after)) article,
+.folio :global(.data-model-sketch) {
   background: var(--color-paper-strong);
   border: var(--rule);
   padding: var(--space-gap);
@@ -279,7 +280,7 @@
   margin-top: var(--space-unit);
 }
 
-.folio :global(.before-after-grid) p {
+.folio :is(:global(.before-after-grid), :global(.api-before-after)) p {
   margin: var(--space-unit) 0 0;
 }
 
@@ -302,6 +303,10 @@
 
 .folio :global(.case-study-media) img {
   object-fit: contain;
+}
+
+.folio :global(.case-study-media) img[src="/assets/images/case-studies/operation-surf/op-surf-logo.png"] {
+  background: var(--color-ink);
 }
 
 .folio :global(.case-study-media) figcaption {
@@ -375,6 +380,28 @@
 .folio :global(.case-visual--spontus) {
   box-shadow: none;
   gap: var(--space-unit);
+}
+
+.folio :global(.case-visual--workflow) {
+  background: var(--color-paper-strong);
+  box-shadow: none;
+  gap: var(--space-unit);
+  min-height: auto;
+  padding: var(--space-gap);
+}
+
+.folio :global(.case-visual--workflow) span {
+  align-content: center;
+  background: var(--color-paper);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  letter-spacing: normal;
+  min-height: 3.25rem;
+  padding: var(--space-unit);
+  text-transform: none;
+}
+
+.folio :global(.case-visual--workflow) span::after {
+  background: var(--color-accent);
 }
 
 .folio :global(.case-visual--flip) {
@@ -458,34 +485,61 @@
   outline-color: var(--color-white);
 }
 
-.riskMatrix {
+.riskMatrix,
+.permissionMatrix {
   background: var(--color-paper-strong);
   border-collapse: collapse;
-  table-layout: fixed;
   width: 100%;
 }
 
-.riskMatrix caption {
+.riskMatrix {
+  table-layout: fixed;
+}
+
+.riskMatrix caption,
+.permissionMatrix caption {
   color: var(--color-accent);
   font: 500 var(--type-label)/1.5 var(--font-mono);
   padding-bottom: var(--space-unit);
   text-align: left;
 }
 
-.riskMatrix :is(th, td) {
+:is(.riskMatrix, .permissionMatrix) :is(th, td) {
   border-bottom: var(--rule);
   padding: var(--space-unit);
   text-align: left;
   vertical-align: top;
 }
 
-.riskMatrix th {
+.riskMatrix th,
+.permissionMatrix thead th {
   border-top: var(--rule);
   color: var(--color-ink);
 }
 
 .riskMatrix th:first-child {
   width: 38%;
+}
+
+.permissionMatrix {
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  margin-block: var(--space-gap);
+  overflow-wrap: normal;
+}
+
+.permissionMatrix tbody th {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.folio :global(.endpoint-list) {
+  margin-block: var(--space-gap);
+}
+
+.folio :global(.endpoint-list) code {
+  background: var(--color-paper-strong);
+  color: var(--color-accent);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -510,6 +564,10 @@
 }
 
 @media (max-width: 560px) {
+  .permissionMatrix :is(th, td) {
+    padding-inline: calc(var(--space-unit) / 2);
+  }
+
   .folio :global(.case-study-fact-panel) {
     grid-template-areas: "ownership" "label" "details" "tags";
     grid-template-columns: minmax(0, 1fr);

@@ -198,7 +198,7 @@ function OperationSurfEvidence() {
           <p className="section-label">API boundaries and permissions</p>
           <h2>One shaped response replaces scattered frontend joins.</h2>
         </div>
-        <p className="section-heading__credibility">
+        <p className={styles.sectionIntro}>
           The backend owns access rules and returns coordination-shaped data
           before the UI sees it.
         </p>
@@ -218,31 +218,31 @@ function OperationSurfEvidence() {
           <p>signup responses include shift and program context</p>
         </article>
       </div>
-      <div className="permission-matrix">
-        <table>
-          <caption>Operation Surf permission matrix</caption>
-          <thead>
-            <tr>
-              {["User type", "Public programs", "Private details", "Edit shifts", "Manage signups"].map((cell) => (
-                <th scope="col" key={cell}>{cell}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ["Public visitor", "Yes", "No", "No", "No"],
-              ["Volunteer", "Yes", "Limited", "No", "Own"],
-              ["Admin", "Yes", "Yes", "Yes", "Yes"],
-            ].map((row) => (
-              <tr key={row[0]}>
-                {row.map((cell, columnIndex) => (
-                  <td key={`${row[0]}-${columnIndex}`}>{cell}</td>
-                ))}
-              </tr>
+      <table className={styles.permissionMatrix}>
+        <caption>Operation Surf permission matrix</caption>
+        <thead>
+          <tr>
+            {["User type", "Public programs", "Private details", "Edit shifts", "Manage signups"].map((cell) => (
+              <th scope="col" key={cell}>{cell}</th>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ["Public visitor", "Yes", "No", "No", "No"],
+            ["Volunteer", "Yes", "Limited", "No", "Own"],
+            ["Admin", "Yes", "Yes", "Yes", "Yes"],
+          ].map(([userType, programs, details, shifts, signups]) => (
+            <tr key={userType}>
+              <th scope="row">{userType}</th>
+              <td>{programs}</td>
+              <td>{details}</td>
+              <td>{shifts}</td>
+              <td>{signups}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <div
         className="endpoint-list"
         aria-label="Representative endpoints"
@@ -351,7 +351,11 @@ function CaseStudyProofModule({ slug }: { slug: CaseStudy["slug"] }) {
 }
 
 export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
-  const folio = study.slug === "rebalance" || study.slug === "spontus" || study.slug === "flip-that-digit";
+  const folio =
+    study.slug === "rebalance" ||
+    study.slug === "spontus" ||
+    study.slug === "flip-that-digit" ||
+    study.slug === "operation-surf";
   const sectionIntro = folio ? styles.sectionIntro : "section-heading__credibility";
   const content = (
     <>
