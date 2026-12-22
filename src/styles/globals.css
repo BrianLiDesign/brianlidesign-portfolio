@@ -3317,7 +3317,7 @@ input[type="range"] {
 .case-visual__pipeline strong,
 .case-visual--workflow span,
 .case-visual--learning span,
-.case-visual__states span {
+.case-visual__states button {
   border: 1px solid var(--color-line);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -3357,9 +3357,13 @@ input[type="range"] {
   gap: 0.55rem;
 }
 
-.case-visual__states span.is-active {
-  border-color: #7cff6b;
-  color: #1a5c42;
+.case-visual__state-status {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .case-visual--workflow,

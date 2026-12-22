@@ -65,8 +65,8 @@ function ReBalanceArtifact() {
 }
 
 function FlipThatDigitArtifact() {
-  const [zone, setZone] = useState(1);
-  const [artifactHover, setArtifactHover] = useState(false);
+  const [pointerZone, setPointerZone] = useState<number | null>(null);
+  const [selectedZone, setSelectedZone] = useState<number | null>(null);
   const [clockDigit, setClockDigit] = useState(0);
   const states = ["wait", "press", "release", "update"];
 
@@ -77,21 +77,23 @@ function FlipThatDigitArtifact() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const displayDigit = artifactHover ? zone : clockDigit;
+  const activeZone = pointerZone ?? selectedZone;
+  const displayDigit = activeZone ?? clockDigit;
   const activeSegments = digitSegments[displayDigit] ?? [];
 
   const handleArtifactPointer = (event: PointerEvent<HTMLDivElement>) => {
-    setZone(Math.min(3, Math.floor(getPointerRatio(event) * 4)));
+    setPointerZone(Math.min(states.length - 1, Math.floor(getPointerRatio(event) * states.length)));
   };
 
   return (
     <div
       className="case-visual case-visual--flip"
       aria-label="Seven-segment game state artifact"
-      onPointerEnter={() => setArtifactHover(true)}
-      onPointerLeave={() => setArtifactHover(false)}
+      onPointerCancel={() => setPointerZone(null)}
+      onPointerEnter={handleArtifactPointer}
+      onPointerLeave={() => setPointerZone(null)}
       onPointerMove={handleArtifactPointer}
-      role="img"
+      role="group"
     >
       <svg aria-label={`Seven-segment display showing ${displayDigit}`} role="img" viewBox="0 0 90 146">
         <rect className="case-visual__display-housing" height="144" rx="10" width="88" x="1" y="1" />
@@ -107,11 +109,23 @@ function FlipThatDigitArtifact() {
       </svg>
       <div className="case-visual__states">
         {states.map((state, index) => (
-          <span className={index === zone && artifactHover ? "is-active" : ""} key={state}>
+          <button
+            aria-pressed={index === selectedZone}
+            className={index === activeZone ? "is-active" : ""}
+            key={state}
+            onClick={() => {
+              setSelectedZone(index);
+              setPointerZone(null);
+            }}
+            type="button"
+          >
             {state}
-          </span>
+          </button>
         ))}
       </div>
+      <span className="case-visual__state-status" role="status">
+        {selectedZone === null ? "" : `Display showing ${selectedZone}.`}
+      </span>
     </div>
   );
 }

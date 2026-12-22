@@ -422,15 +422,19 @@
   touch-action: pan-y;
 }
 
-.folio :global(.case-visual__states) span {
+.folio :global(.case-visual__states) button {
   background: var(--color-paper);
   border: var(--rule);
+  color: inherit;
+  cursor: pointer;
   font: 500 var(--type-label)/1.5 var(--font-mono);
   letter-spacing: normal;
+  min-height: 2.75rem;
   padding: var(--space-unit);
+  text-align: left;
 }
 
-.folio :global(.case-visual__states .is-active) {
+.folio :global(.case-visual__states button.is-active) {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-white);

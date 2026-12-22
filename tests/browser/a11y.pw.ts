@@ -259,7 +259,7 @@ test("Flip That Digit display and board evidence remain usable at 320px", async 
   )).toBe(0);
   await expect(main.getByRole("list", { name: "Flip That Digit state machine" }).getByRole("listitem")).toHaveCount(6);
 
-  const artifact = main.getByRole("img", { name: "Seven-segment game state artifact" });
+  const artifact = main.getByRole("group", { name: "Seven-segment game state artifact" });
   await artifact.scrollIntoViewIfNeeded();
   const bounds = await artifact.boundingBox();
   if (!bounds) throw new Error("The seven-segment display has no layout box.");
@@ -269,6 +269,28 @@ test("Flip That Digit display and board evidence remain usable at 320px", async 
     await expect(artifact.locator(".is-active")).toHaveText(state);
     await expect(artifact.locator("svg")).toHaveAttribute("aria-label", `Seven-segment display showing ${index}`);
   }
+  // Keyboard activation must take effect even while the pointer is over the display.
+  const buttons = artifact.getByRole("button");
+  await expect(buttons).toHaveText(states);
+  const idleBackground = await buttons.first().evaluate((el) => getComputedStyle(el).backgroundColor);
+  await tabTo(buttons.first());
+  for (const [index, state] of states.entries()) {
+    const button = buttons.nth(index);
+    await expect(button).toBeFocused();
+    await expect(button).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press(index % 2 === 0 ? "Enter" : "Space");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(artifact.locator('[aria-pressed="true"]')).toHaveCount(1);
+    await expect(artifact.locator(".is-active")).toHaveText(state);
+    await expect(button).not.toHaveCSS("background-color", idleBackground);
+    await expect(artifact.locator("svg")).toHaveAttribute("aria-label", `Seven-segment display showing ${index}`);
+    await expect(artifact.getByRole("status")).toHaveText(`Display showing ${index}.`);
+    if (index < states.length - 1) await page.keyboard.press("Tab");
+  }
+  await page.keyboard.press("Shift+Tab");
+  await expect(buttons.nth(2)).toBeFocused();
+  await expect(buttons.last()).toHaveAttribute("aria-pressed", "true");
+
   await expect(artifact.locator(".seven-seg-active").first()).toHaveCSS("animation-name", "none");
   await expectNoViolations(page, "Flip That Digit evidence at 320px", "main");
 
