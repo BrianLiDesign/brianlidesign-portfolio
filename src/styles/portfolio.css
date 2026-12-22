@@ -281,21 +281,11 @@
 }
 
 
-/* The shared sitemap assumes a dark footer. Limit this fix to the pilot. */
-main:has(> .portfolio) ~ .site-footer .site-footer__sitemap a {
-  color: var(--color-ink);
-}
-
-main:has(> .portfolio) ~ .site-footer .site-footer__sitemap a:hover {
-  color: var(--color-teal-dark);
-  text-decoration: underline;
-}
-
 /* Homepage replay and audit corrections. */
 .portfolio .flagship-keres-brief dt,
 .portfolio .keres-replay__header span:last-child,
 .portfolio .keres-replay__readout strong,
-main:has(> .portfolio) ~ .site-footer :is(.site-footer__meta, .site-footer__sitemap p) {
+main:has(> .portfolio) ~ .site-footer .site-footer__meta {
   color: var(--color-teal-dark);
 }
 

@@ -4676,7 +4676,7 @@ main {
 }
 
 .site-footer__sitemap p {
-  color: var(--color-teal);
+  color: var(--color-teal-dark);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.16em;
@@ -4685,15 +4685,16 @@ main {
 }
 
 .site-footer__sitemap a {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.site-footer__sitemap a:hover {
-  color: var(--color-white);
+.site-footer__sitemap a:is(:hover, :focus-visible) {
+  color: var(--color-teal-dark);
+  text-decoration: underline;
 }
 
 @keyframes page-enter {

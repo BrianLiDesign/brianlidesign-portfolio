@@ -50,6 +50,25 @@ test("desktop homepage has no detectable WCAG A/AA violations", async ({ page })
   await expectNoViolations(page, "desktop 1280");
 });
 
+test("case-study footer sitemap has readable links at desktop and mobile widths", async ({ page }) => {
+  await page.setViewportSize(viewports.laptop);
+  await open(page, "/case-studies");
+
+  for (const viewport of [viewports.laptop, viewports.mobile]) {
+    await page.setViewportSize(viewport);
+    const { violations } = await new AxeBuilder({ page })
+      .include(".site-footer__sitemap")
+      .withRules(["color-contrast"])
+      .analyze();
+    expect(violations, `footer sitemap contrast at ${viewport.width}px`).toEqual([]);
+  }
+
+  const sitemap = page.getByRole("navigation", { name: "Footer sitemap" });
+  const link = sitemap.getByRole("link", { name: "Case Studies" });
+  await tabTo(link);
+  await expect(link).toHaveCSS("outline-style", "solid");
+});
+
 test("case-study index filters keep their project links and keyboard focus", async ({ page }) => {
   await page.setViewportSize(viewports.short);
   await page.emulateMedia({ reducedMotion: "reduce" });
