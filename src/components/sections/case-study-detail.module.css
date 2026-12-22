@@ -315,6 +315,15 @@
   text-transform: none;
 }
 
+.folio :global(.case-study-media--video) video {
+  background: var(--color-ink);
+  object-fit: contain;
+}
+
+.folio :global(.case-study-media--video) figcaption {
+  color: var(--color-muted);
+}
+
 .folio :global(.case-study-deep-dives__grid) {
   gap: 0;
   grid-template-columns: minmax(0, 1fr);
@@ -382,7 +391,7 @@
   gap: var(--space-unit);
 }
 
-.folio :global(.case-visual--workflow) {
+.folio :is(:global(.case-visual--workflow), :global(.case-visual--learning)) {
   background: var(--color-paper-strong);
   box-shadow: none;
   gap: var(--space-unit);
@@ -390,7 +399,7 @@
   padding: var(--space-gap);
 }
 
-.folio :global(.case-visual--workflow) span {
+.folio :is(:global(.case-visual--workflow), :global(.case-visual--learning)) span {
   align-content: center;
   background: var(--color-paper);
   font: 500 var(--type-label)/1.5 var(--font-mono);
@@ -400,7 +409,7 @@
   text-transform: none;
 }
 
-.folio :global(.case-visual--workflow) span::after {
+.folio :is(:global(.case-visual--workflow), :global(.case-visual--learning)) span::after {
   background: var(--color-accent);
 }
 

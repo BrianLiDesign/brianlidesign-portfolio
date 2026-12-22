@@ -8,7 +8,6 @@ import {
   Gauge,
   GitBranch,
   Lock,
-  Play,
   ScanLine,
   Terminal,
   ToggleLeft,
@@ -82,12 +81,9 @@ function MediaFrame({
   if (media.type === "video") {
     return (
       <figure className="case-study-media case-study-media--video">
-        <div className="case-study-media__video-wrap">
-          <Play aria-hidden="true" className="case-study-media__play-icon" />
-          <video aria-label={media.alt} controls muted playsInline preload={priority ? "metadata" : "none"}>
-            <source src={media.src} type="video/mp4" />
-          </video>
-        </div>
+        <video aria-label={media.alt} controls muted playsInline preload={priority ? "metadata" : "none"}>
+          <source src={media.src} type="video/mp4" />
+        </video>
         <figcaption>{media.caption}</figcaption>
       </figure>
     );
@@ -355,7 +351,8 @@ export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
     study.slug === "rebalance" ||
     study.slug === "spontus" ||
     study.slug === "flip-that-digit" ||
-    study.slug === "operation-surf";
+    study.slug === "operation-surf" ||
+    study.slug === "vybetutor";
   const sectionIntro = folio ? styles.sectionIntro : "section-heading__credibility";
   const content = (
     <>

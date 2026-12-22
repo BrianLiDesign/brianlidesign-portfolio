@@ -3233,21 +3233,6 @@ input[type="range"] {
   color: rgba(255, 255, 255, 0.72);
 }
 
-.case-study-media__video-wrap {
-  position: relative;
-}
-
-.case-study-media__play-icon {
-  color: rgba(255, 255, 255, 0.85);
-  height: 2rem;
-  left: 1rem;
-  pointer-events: none;
-  position: absolute;
-  top: 1rem;
-  width: 2rem;
-  z-index: 1;
-}
-
 .case-study-media__placeholder {
   align-content: center;
   border: 1px dashed rgba(0, 127, 134, 0.5);
