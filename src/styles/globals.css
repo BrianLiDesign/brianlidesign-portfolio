@@ -4339,41 +4339,27 @@ main {
 }
 
 .before-after-grid,
-.api-before-after,
-.display-packing-grid {
+.api-before-after {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 1rem 0;
 }
 
-.display-packing-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .before-after-grid article,
 .api-before-after article,
-.display-packing-grid article,
 .data-model-sketch {
   border: 1px solid var(--color-line);
   padding: 1rem;
 }
 
 .before-after-grid span,
-.api-before-after span,
-.display-packing-grid span {
+.api-before-after span {
   color: var(--color-teal);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.display-packing-grid strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  margin: 0.6rem 0;
 }
 
 .implementation-detail-grid,
@@ -4967,7 +4953,6 @@ main {
 
   .before-after-grid,
   .api-before-after,
-  .display-packing-grid,
   .flagship-calibration-brief__comparison {
     grid-template-columns: 1fr;
   }

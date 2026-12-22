@@ -154,7 +154,7 @@ function FlipThatDigitEvidence() {
           <p className="section-label">State machine and display packing</p>
           <h2>The game models physical switch behavior.</h2>
         </div>
-        <p className="section-heading__credibility">
+        <p className={styles.sectionIntro}>
           The important work is timing: press, debounce, validate, update, and
           wait for release before another event can count.
         </p>
@@ -164,7 +164,7 @@ function FlipThatDigitEvidence() {
           <li key={state}>{state}</li>
         ))}
       </ol>
-      <div className="display-packing-grid">
+      <div className={styles.displayPacking}>
         <article>
           <span>digit</span>
           <strong>8</strong>
@@ -351,7 +351,7 @@ function CaseStudyProofModule({ slug }: { slug: CaseStudy["slug"] }) {
 }
 
 export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
-  const folio = study.slug === "rebalance" || study.slug === "spontus";
+  const folio = study.slug === "rebalance" || study.slug === "spontus" || study.slug === "flip-that-digit";
   const sectionIntro = folio ? styles.sectionIntro : "section-heading__credibility";
   const content = (
     <>

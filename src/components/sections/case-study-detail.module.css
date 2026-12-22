@@ -1,3 +1,32 @@
+.displayPacking {
+  display: grid;
+  gap: var(--space-gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: var(--space-gap);
+}
+
+.displayPacking article {
+  background: var(--color-paper-strong);
+  border-top: var(--rule);
+  display: grid;
+  gap: var(--space-unit);
+  padding: var(--space-gap);
+}
+
+.displayPacking span {
+  color: var(--color-accent);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+}
+
+.displayPacking strong {
+  color: var(--color-ink);
+  font: 500 clamp(1.25rem, 2.3vw, 1.65rem)/1.2 var(--font-display);
+}
+
+.displayPacking code {
+  font: 400 0.875rem/1.5 var(--font-mono);
+}
+
 .folio {
   background: var(--color-paper);
   color: var(--color-copy);
@@ -204,11 +233,12 @@
 
 .folio :global(.case-study-flow__steps),
 .folio :global(.system-diagram),
-.folio :global(.spontus-trust-flow) {
+.folio :global(.spontus-trust-flow),
+.folio :global(.state-machine-diagram) {
   gap: var(--space-unit);
 }
 
-.folio :is(:global(.case-study-flow__steps), :global(.system-diagram), :global(.spontus-trust-flow)) li {
+.folio :is(:global(.case-study-flow__steps), :global(.system-diagram), :global(.spontus-trust-flow), :global(.state-machine-diagram)) li {
   background: var(--color-paper-strong);
   border: var(--rule);
   color: var(--color-ink);
@@ -229,7 +259,7 @@
   content: none;
 }
 
-.folio :is(:global(.system-diagram), :global(.spontus-trust-flow)) li:not(:last-child)::after {
+.folio :is(:global(.system-diagram), :global(.spontus-trust-flow), :global(.state-machine-diagram)) li:not(:last-child)::after {
   background: var(--color-accent);
   right: calc(-1 * var(--space-unit));
   width: var(--space-unit);
@@ -347,6 +377,29 @@
   gap: var(--space-unit);
 }
 
+.folio :global(.case-visual--flip) {
+  background: var(--color-paper-strong);
+  border: var(--rule);
+  box-shadow: none;
+  gap: var(--space-gap);
+  grid-template-columns: clamp(4.75rem, 20vw, 7.5rem) minmax(0, 1fr);
+  touch-action: pan-y;
+}
+
+.folio :global(.case-visual__states) span {
+  background: var(--color-paper);
+  border: var(--rule);
+  font: 500 var(--type-label)/1.5 var(--font-mono);
+  letter-spacing: normal;
+  padding: var(--space-unit);
+}
+
+.folio :global(.case-visual__states .is-active) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
 .folio :global(.case-visual__marketplace-sides) {
   gap: var(--space-unit);
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -450,7 +503,8 @@
 
   .folio :global(.case-study-flow__steps),
   .folio :global(.system-diagram),
-  .folio :global(.spontus-trust-flow) {
+  .folio :global(.spontus-trust-flow),
+  .folio :global(.state-machine-diagram) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -467,10 +521,12 @@
 
   .folio :global(.case-study-flow__steps),
   .folio :global(.system-diagram),
-  .folio :global(.spontus-trust-flow) {
+  .folio :global(.spontus-trust-flow),
+  .folio :global(.state-machine-diagram) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .displayPacking,
   .folio :global(.case-study-gallery__grid),
   .folio :global(.case-study-deep-dive) {
     grid-template-columns: minmax(0, 1fr);

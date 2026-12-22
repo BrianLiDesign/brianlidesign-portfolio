@@ -8,7 +8,7 @@ The homepage pairs a personal introduction with a project index. Each row gives 
 
 The [KERES case study](../src/components/keres/keres-case-study.tsx) uses the folio roles in its [CSS Module](../src/components/keres/keres-case-study.module.css). The introduction pairs with the existing replay, followed by ruled contribution and deep-dive rows. The module styles the evidence controls on this route.
 
-ReBalance and Spontus use the [case-study detail CSS Module](../src/components/sections/case-study-detail.module.css) for their folio layouts. Gallery images fit their frames without cropping, technical deep dives use ruled rows, and code excerpts support keyboard scrolling. Spontus presents the risk and control matrix as a table that fits narrow viewports and keeps the trust pipeline visible with reduced motion. The other shared detail routes use the notebook treatment.
+ReBalance, Spontus, and Flip That Digit use the [case-study detail CSS Module](../src/components/sections/case-study-detail.module.css) for their folio layouts. Gallery images fit their frames without cropping, technical deep dives use ruled rows, and code excerpts support keyboard scrolling. Spontus presents the risk and control matrix as a table that fits narrow viewports and keeps the trust pipeline visible with reduced motion. Flip That Digit keeps the state labels beside the interactive seven-segment display on narrow screens. The other shared detail routes use the notebook treatment.
 
 Tokens are defined in [tokens.css](../src/styles/tokens.css). See [ADR-0004](adr/0004-page-themes-over-one-foundation.md). The shared header, menu, contact block and footer live in [globals.css](../src/styles/globals.css).
 

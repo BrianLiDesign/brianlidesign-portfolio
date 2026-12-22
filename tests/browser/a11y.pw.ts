@@ -230,6 +230,36 @@ test("Spontus trust evidence fits and remains keyboard reachable at 320px", asyn
   await expectNoViolations(page, "Spontus evidence at 320px", "main");
 });
 
+test("Flip That Digit display and board evidence remain usable at 320px", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize(viewports.short);
+  await open(page, "/case-studies/flip-that-digit");
+  const main = page.getByRole("main");
+  expect(await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )).toBe(0);
+  await expect(main.getByRole("list", { name: "Flip That Digit state machine" }).getByRole("listitem")).toHaveCount(6);
+
+  const artifact = main.getByRole("img", { name: "Seven-segment game state artifact" });
+  await artifact.scrollIntoViewIfNeeded();
+  const bounds = await artifact.boundingBox();
+  if (!bounds) throw new Error("The seven-segment display has no layout box.");
+  const states = ["wait", "press", "release", "update"];
+  for (const [index, state] of states.entries()) {
+    await page.mouse.move(bounds.x + bounds.width * (index + 0.5) / states.length, bounds.y + bounds.height / 2);
+    await expect(artifact.locator(".is-active")).toHaveText(state);
+    await expect(artifact.locator("svg")).toHaveAttribute("aria-label", `Seven-segment display showing ${index}`);
+  }
+  await expect(artifact.locator(".seven-seg-active").first()).toHaveCSS("animation-name", "none");
+  await expectNoViolations(page, "Flip That Digit evidence at 320px", "main");
+
+  const boardMapping = main.getByRole("link", { name: "Artifact Board mapping" });
+  await tabTo(boardMapping);
+  await expect(boardMapping).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/basys3-board-mapping\.png$/);
+});
+
 test("KERES case-study evidence remains keyboard operable at 320px", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize(viewports.short);
