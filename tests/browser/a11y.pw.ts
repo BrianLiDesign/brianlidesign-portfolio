@@ -218,6 +218,40 @@ test("visible homepage links and buttons are at least 24 x 24 px", async ({ page
   }
 });
 
+for (const [slug, animatedElements] of [
+  ["rebalance", 10],
+  ["spontus", 4],
+  ["operation-surf", 5],
+  ["vybetutor", 5],
+] as const) {
+  test(`${slug} diagram can be paused and resumed by keyboard`, async ({ page }) => {
+    await page.setViewportSize(viewports.mobile);
+    await open(page, `/case-studies/${slug}`);
+    const control = page.getByRole("button", { name: "Pause animation" });
+    const segments = page.locator(".case-study-visual .case-visual span");
+    const playStates = () => segments.evaluateAll((elements) =>
+      elements.map((el) => getComputedStyle(el))
+        .filter((style) => style.animationName !== "none")
+        .map((style) => style.animationPlayState),
+    );
+
+    await expect.poll(playStates).toEqual(Array(animatedElements).fill("running"));
+    await tabTo(control);
+    await expect(control).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press("Space");
+    const resume = page.getByRole("button", { name: "Resume animation" });
+    await expect(resume).toBeFocused();
+    await expect.poll(playStates).toEqual(Array(animatedElements).fill("paused"));
+    await page.keyboard.press("Enter");
+    await expect(control).toBeFocused();
+    await expect.poll(playStates).toEqual(Array(animatedElements).fill("running"));
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(control).toBeHidden();
+    await expect.poll(playStates).toEqual([]);
+  });
+}
+
 test("ReBalance evidence remains reachable with reduced motion at 320px", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize(viewports.short);

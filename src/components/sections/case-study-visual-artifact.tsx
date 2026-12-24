@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { useEffect, useId, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
+import { Button } from "@/components/ui/button";
 import type { CaseStudyVisualHighlight } from "@/content/case-studies";
+import styles from "./case-study-detail.module.css";
 
 type CaseStudyVisualArtifactProps = {
   visual: CaseStudyVisualHighlight;
@@ -190,6 +193,10 @@ function VybeTutorArtifact() {
 }
 
 export function CaseStudyVisualArtifact({ visual }: CaseStudyVisualArtifactProps) {
+  const [paused, setPaused] = useState(false);
+  const diagramId = useId();
+  const canPause = visual.type !== "flip-that-digit";
+  const MotionIcon = paused ? Play : Pause;
   const artifact = {
     rebalance: <ReBalanceArtifact />,
     spontus: <SpontusArtifact />,
@@ -204,8 +211,23 @@ export function CaseStudyVisualArtifact({ visual }: CaseStudyVisualArtifactProps
         <p className="section-label">Animated artifact</p>
         <h2>{visual.title}</h2>
         <p>{visual.caption}</p>
+        {canPause && (
+          <Button
+            aria-controls={diagramId}
+            className={styles.animationControl}
+            onClick={() => setPaused((value) => !value)}
+            type="button"
+          >
+            <MotionIcon aria-hidden="true" size={16} />
+            {paused ? "Resume animation" : "Pause animation"}
+          </Button>
+        )}
       </div>
-      {artifact}
+      {canPause ? (
+        <div className={paused ? styles.pausedDiagram : undefined} id={diagramId}>
+          {artifact}
+        </div>
+      ) : artifact}
     </section>
   );
 }

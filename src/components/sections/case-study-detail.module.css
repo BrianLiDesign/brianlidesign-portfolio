@@ -381,6 +381,16 @@
   text-underline-offset: 0.16em;
 }
 
+.animationControl {
+  gap: var(--space-unit);
+  margin-block-start: var(--space-unit);
+  min-height: 44px;
+}
+
+.pausedDiagram :global(.case-visual) span {
+  animation-play-state: paused;
+}
+
 .folio :global(.case-visual--rebalance) {
   background: var(--color-paper-strong);
   box-shadow: none;
@@ -556,6 +566,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .folio .animationControl {
+    display: none;
+  }
+
   .folio :global(.case-visual__trust-steps) span {
     animation: none;
   }
