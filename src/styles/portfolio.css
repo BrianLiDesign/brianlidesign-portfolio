@@ -284,8 +284,7 @@
 /* Homepage replay and audit corrections. */
 .portfolio .flagship-keres-brief dt,
 .portfolio .keres-replay__header span:last-child,
-.portfolio .keres-replay__readout strong,
-main:has(> .portfolio) ~ .site-footer .site-footer__meta {
+.portfolio .keres-replay__readout strong {
   color: var(--color-teal-dark);
 }
 

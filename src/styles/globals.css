@@ -2909,7 +2909,7 @@ input[type="range"] {
 }
 
 .site-footer__meta {
-  color: var(--color-teal);
+  color: var(--color-teal-dark);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   letter-spacing: 0.22em;
@@ -3958,13 +3958,13 @@ main {
 
 .site-header__link--active,
 .site-header__link[aria-current="page"] {
-  color: var(--color-teal);
+  color: var(--color-teal-dark);
   position: relative;
 }
 
 .site-header__link--active::after,
 .site-header__link[aria-current="page"]::after {
-  background: var(--color-teal);
+  background: currentColor;
   bottom: 0.35rem;
   content: "";
   height: 2px;

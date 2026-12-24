@@ -69,9 +69,10 @@ test("the Writing link jumps to and opens the ReBalance decision record", async 
   await expect(entry).toHaveJSProperty("open", false);
 });
 
-test("case-study footer sitemap has readable, spacious links at desktop and mobile widths", async ({ page }) => {
+test("case-study header and footer have readable text and spacious sitemap links", async ({ page }) => {
   await page.setViewportSize(viewports.laptop);
   await open(page, "/case-studies");
+  await expect(page.getByRole("navigation", { name: "Primary navigation" }).locator('[aria-current="page"]')).toBeVisible();
   const sitemap = page.getByRole("navigation", { name: "Footer sitemap" });
   const links = sitemap.getByRole("link");
   await expect(links).toHaveCount(7);
@@ -89,9 +90,11 @@ test("case-study footer sitemap has readable, spacious links at desktop and mobi
     }
     const { violations } = await new AxeBuilder({ page })
       .include(".site-footer__sitemap")
+      .include(".site-footer__meta")
+      .include('.site-header__link[aria-current="page"]')
       .withRules(["color-contrast", "target-size"])
       .analyze();
-    expect(violations, `footer sitemap at ${viewport.width}px`).toEqual([]);
+    expect(violations, `shared header and footer at ${viewport.width}px`).toEqual([]);
   }
 
   const link = sitemap.getByRole("link", { name: "Case Studies" });
