@@ -23,7 +23,7 @@ export const writingEntries: WritingEntry[] = [
     summary:
       "A short engineering note on separating noisy sensor input from a calm correction cue.",
     tags: ["Debug Log", "Hardware", "Calibration"],
-    href: "/debug-log",
+    href: "/debug-log#rebalance-calibration-failure",
     linkLabel: "Read the ReBalance debugging note",
   },
   {

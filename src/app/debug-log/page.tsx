@@ -3,6 +3,7 @@ import { debugLogEntries } from "@/content/debug-log";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/metadata";
 import { routes } from "@/lib/routes";
+import { DebugEntryList } from "./debug-entry-list";
 
 export const metadata = createPageMetadata({
   title: "Engineering Debug Log — Brian Li",
@@ -16,7 +17,7 @@ export default function DebugLogPage() {
     <section className="content-page debug-log-page">
       <p className="section-label">Debug Log</p>
       <h1>Failure notes, decision changes, and engineering judgment.</h1>
-      <div className="debug-list">
+      <DebugEntryList>
         {debugLogEntries.map((entry) => (
           <details
             className={`debug-card${entry.featured ? " debug-card--featured" : ""}`}
@@ -91,7 +92,7 @@ export default function DebugLogPage() {
             </Link>
           </details>
         ))}
-      </div>
+      </DebugEntryList>
     </section>
   );
 }

@@ -50,6 +50,25 @@ test("desktop homepage has no detectable WCAG A/AA violations", async ({ page })
   await expectNoViolations(page, "desktop 1280");
 });
 
+test("the Writing link jumps to and opens the ReBalance decision record", async ({ page }) => {
+  await page.setViewportSize(viewports.mobile);
+  await open(page, "/writing");
+  const link = page.getByRole("link", { name: "Read the ReBalance debugging note" });
+  await tabTo(link);
+  await page.keyboard.press("Enter");
+
+  await expect(page).toHaveURL(/\/debug-log#rebalance-calibration-failure$/);
+  const entry = page.locator("#rebalance-calibration-failure");
+  const summary = entry.locator("summary");
+  await expect(entry).toHaveJSProperty("open", true);
+  await expect(summary).toBeFocused();
+  await expect(summary).toBeInViewport({ ratio: 1 });
+  await expect(entry.getByText("Calibrate the baseline first", { exact: false })).toBeVisible();
+
+  await page.keyboard.press("Space");
+  await expect(entry).toHaveJSProperty("open", false);
+});
+
 test("case-study footer sitemap has readable links at desktop and mobile widths", async ({ page }) => {
   await page.setViewportSize(viewports.laptop);
   await open(page, "/case-studies");
