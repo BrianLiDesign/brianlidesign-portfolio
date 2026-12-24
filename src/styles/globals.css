@@ -4689,10 +4689,13 @@ main {
 }
 
 .site-footer__sitemap a {
+  align-items: center;
   color: var(--color-ink);
+  display: flex;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
+  min-height: 44px;
   text-transform: uppercase;
 }
 

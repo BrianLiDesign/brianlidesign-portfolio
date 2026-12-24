@@ -290,12 +290,6 @@ main:has(> .portfolio) ~ .site-footer .site-footer__meta {
 }
 
 
-main:has(> .portfolio) ~ .site-footer .site-footer__sitemap a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-
 .portfolio .flagship-keres-brief__proof {
   display: grid;
   gap: 0.25rem;
