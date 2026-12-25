@@ -44,6 +44,22 @@ async function expectNoViolations(page: Page, label: string, include?: string) {
   expect(report, `${label}: axe found ${violations.length} rule violation(s)`).toBe("");
 }
 
+for (const viewport of [viewports.laptop, viewports.mobile]) {
+  test(`interior header home link includes the BL mark at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await open(page, "/about");
+
+    const header = page.getByRole("banner");
+    const mark = page.getByText("BL", { exact: true });
+    const homeLink = header.getByRole("link").filter({ has: mark });
+    await expect(header.getByText("BL", { exact: true })).toBeVisible();
+    await expect(homeLink).toHaveAccessibleName("BL Brian Li / Systems Lab home");
+    await tabTo(homeLink);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL("/");
+  });
+}
+
 test("desktop homepage has no detectable WCAG A/AA violations", async ({ page }) => {
   await page.setViewportSize(viewports.laptop);
   await open(page);

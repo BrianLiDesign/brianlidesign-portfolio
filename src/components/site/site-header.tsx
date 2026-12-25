@@ -23,7 +23,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <SiteLink
-        aria-label={home ? undefined : "Brian Li Systems Lab home"}
+        aria-label={home ? undefined : "BL Brian Li / Systems Lab home"}
         className="brand"
         href={routes.home}
       >
