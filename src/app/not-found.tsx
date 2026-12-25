@@ -79,7 +79,7 @@ export default function NotFound() {
 
 			<header className="not-found-header">
 				<Link
-					aria-label="Brian Li Systems Lab home"
+					aria-label="BL Brian Li · Systems Lab home"
 					className="not-found-brand"
 					href={routes.home}
 				>

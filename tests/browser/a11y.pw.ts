@@ -21,8 +21,9 @@ async function tabTo(target: Locator) {
 
 async function open(page: Page, route = "/") {
   await page.route("**/_vercel/**", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
-  await page.goto(route, { waitUntil: "load" });
+  const response = await page.goto(route, { waitUntil: "load" });
   await settleMotion(page);
+  return response;
 }
 
 // Load-in fades briefly blend text colors; measuring mid-fade reports false contrast failures.
@@ -44,20 +45,28 @@ async function expectNoViolations(page: Page, label: string, include?: string) {
   expect(report, `${label}: axe found ${violations.length} rule violation(s)`).toBe("");
 }
 
-for (const viewport of [viewports.laptop, viewports.mobile]) {
-  test(`interior header home link includes the BL mark at ${viewport.width}px`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    await open(page, "/about");
+const brandLinks = [
+  { pageName: "interior", route: "/about", status: 200, name: "BL Brian Li / Systems Lab home" },
+  { pageName: "404", route: "/missing-page", status: 404, name: "BL Brian Li · Systems Lab home" },
+];
 
-    const header = page.getByRole("banner");
-    const mark = page.getByText("BL", { exact: true });
-    const homeLink = header.getByRole("link").filter({ has: mark });
-    await expect(header.getByText("BL", { exact: true })).toBeVisible();
-    await expect(homeLink).toHaveAccessibleName("BL Brian Li / Systems Lab home");
-    await tabTo(homeLink);
-    await page.keyboard.press("Enter");
-    await expect(page).toHaveURL("/");
-  });
+for (const { pageName, route, status, name } of brandLinks) {
+  for (const viewport of [viewports.laptop, viewports.mobile]) {
+    test(`${pageName} header home link includes the BL mark at ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      const response = await open(page, route);
+      expect(response?.status()).toBe(status);
+
+      const header = page.locator("header");
+      const mark = page.getByText("BL", { exact: true });
+      const homeLink = header.getByRole("link").filter({ has: mark });
+      await expect(homeLink.getByText("BL", { exact: true })).toBeVisible();
+      await expect(homeLink).toHaveAccessibleName(name);
+      await tabTo(homeLink);
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL("/");
+    });
+  }
 }
 
 test("desktop homepage has no detectable WCAG A/AA violations", async ({ page }) => {
