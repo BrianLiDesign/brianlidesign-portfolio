@@ -338,6 +338,7 @@ export function CaseStudyGrid({
       <div className={styles.projectList}>
         {visibleProjects.map((project, index) => (
           <Link
+            aria-labelledby={`case-study-title-${project.slug} case-study-action-${project.slug}`}
             className={styles.projectLink}
             href={project.href}
             key={project.slug}
@@ -349,7 +350,7 @@ export function CaseStudyGrid({
                   <span>case file {String(index + 1).padStart(2, "0")}</span>
                   <p>{project.label}</p>
                 </div>
-                <h2>{project.title}</h2>
+                <h2 id={`case-study-title-${project.slug}`}>{project.title}</h2>
                 <p className={styles.role}>Role: {project.role}</p>
                 <p>{project.summary}</p>
                 <p className={styles.evidence}>{project.evidence}</p>
@@ -363,7 +364,9 @@ export function CaseStudyGrid({
               <div className={styles.artifact}>
                 <p className={styles.maturity}>{project.maturity}</p>
                 <ProjectArtifact slug={project.slug} />
-                <span className={styles.action}>View case study</span>
+                <span className={styles.action} id={`case-study-action-${project.slug}`}>
+                  View case study
+                </span>
               </div>
             </article>
           </Link>

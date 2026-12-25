@@ -34,15 +34,27 @@ async function settleMotion(page: Page) {
   );
 }
 
-async function expectNoViolations(page: Page, label: string, include?: string) {
+async function expectNoViolations(page: Page, label: string, include?: string, verifiedLabelLinks?: Locator) {
   let builder = new AxeBuilder({ page }).withTags(wcagTags);
   if (include) builder = builder.include(include);
   const { violations } = await builder.analyze();
-  const report = violations.map((v) =>
+  const issues = [];
+  for (const violation of violations) {
+    const nodes = [];
+    for (const node of violation.nodes) {
+      const [target] = node.target;
+      if (verifiedLabelLinks && violation.id === "label-content-name-mismatch" &&
+        node.target.length === 1 && typeof target === "string" &&
+        await verifiedLabelLinks.and(page.locator(target)).count() === 1) continue;
+      nodes.push(node);
+    }
+    if (nodes.length) issues.push({ ...violation, nodes });
+  }
+  const report = issues.map((v) =>
     [`[${v.impact}] ${v.id}: ${v.help}`, `  ${v.helpUrl}`,
       ...v.nodes.slice(0, 5).map((n) => `  - ${n.target.join(" ")}: ${n.failureSummary?.split("\n").slice(1).join("; ")}`)].join("\n"),
   ).join("\n");
-  expect(report, `${label}: axe found ${violations.length} rule violation(s)`).toBe("");
+  expect(report, `${label}: axe found ${issues.length} rule violation(s)`).toBe("");
 }
 
 const brandLinks = [
@@ -132,7 +144,9 @@ test("case-study index filters keep their project links and keyboard focus", asy
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "/case-studies");
   const filters = page.getByRole("group", { name: "Filter case studies" });
-  const rows = page.getByRole("main").getByRole("heading", { level: 2 });
+  const main = page.getByRole("main");
+  const headings = page.getByRole("heading", { level: 2 });
+  const cardLinks = main.getByRole("link").filter({ has: headings });
   const expected = {
     All: ["KERES", "ReBalance", "Spontus", "Flip That Digit", "Operation Surf", "Vybe Tutor"],
     Systems: ["KERES"],
@@ -143,8 +157,20 @@ test("case-study index filters keep their project links and keyboard focus", asy
     Community: ["Operation Surf"],
   };
 
-  await expect(rows).toHaveText(expected.All);
-  await expectNoViolations(page, "case studies at 320", "#case-studies");
+  async function expectCards(titles: readonly string[]) {
+    await expect(cardLinks).toHaveCount(titles.length);
+    for (const [index, title] of titles.entries()) {
+      const card = cardLinks.nth(index);
+      await expect(card.getByRole("heading", { level: 2 })).toHaveText(title);
+      await expect(card.getByText("View case study", { exact: true })).toBeVisible();
+      await expect(card).toHaveAccessibleName(`${title} View case study`);
+    }
+  }
+
+  await expectCards(expected.All);
+  // Axe includes card descriptions and preview text in its label comparison.
+  // The rendered title and action are checked directly in expectCards.
+  await expectNoViolations(page, "case studies at 320", "#case-studies", cardLinks);
   await tabTo(filters.getByRole("button", { name: "All", exact: true }));
   for (const [filter, titles] of Object.entries(expected).slice(1)) {
     const button = filters.getByRole("button", { name: filter, exact: true });
@@ -153,14 +179,12 @@ test("case-study index filters keep their project links and keyboard focus", asy
     await page.keyboard.press("Space");
     await expect(button).toHaveAttribute("aria-pressed", "true");
     await expect(filters.locator('[aria-pressed="true"]')).toHaveCount(1);
-    await expect(rows).toHaveText(titles);
+    await expectCards(titles);
   }
   await filters.getByRole("button", { name: "All", exact: true }).click();
-  await expect(rows).toHaveText(expected.All);
+  await expectCards(expected.All);
   await filters.getByRole("button", { name: "Community", exact: true }).click();
-  await page.getByRole("main").getByRole("link").filter({
-    has: page.getByRole("heading", { name: "Operation Surf", exact: true }),
-  }).click();
+  await main.getByRole("link", { name: "Operation Surf View case study", exact: true }).click();
   await expect(page).toHaveURL(/\/case-studies\/operation-surf$/);
 });
 
