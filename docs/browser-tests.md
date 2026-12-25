@@ -68,3 +68,16 @@ Failures print each rule, its impact, a help link, and up to five failing elemen
 The suite waits for load-in fades to finish before scanning, because measuring mid-fade reports false contrast failures.
 
 **Not automated (manual review):** screen reader output and reading order, 200% and 400% zoom and text spacing, Windows High Contrast, touch behavior on a real device, the quality of alternative text, and whether the copy itself is clear. Automated checks find only a subset of WCAG failures.
+
+### Visible-label audit closeout
+
+- The interior home link now includes the visible **BL** mark. [Commit `16d9435`](https://github.com/BrianLiDesign/brianlidesign-portfolio/commit/16d9435cae9c9ecd5c38002ddbd9c6288ae1c06d)
+- The 404 home link now includes the visible **BL** mark. [Commit `f831f84`](https://github.com/BrianLiDesign/brianlidesign-portfolio/commit/f831f84d4faa6d6dafa844b30013a463cf366764)
+- All six Case Studies card links use the project title followed by **View case study**. [Commit `a8413bb`](https://github.com/BrianLiDesign/brianlidesign-portfolio/commit/a8413bb86d978963f3412434497588d1a7d36452)
+
+| Live Chrome check | Result |
+| --- | --- |
+| Desktop, 1280 × 720 | Both home links exposed **BL** and opened `/` with Tab and Enter. All six cards exposed the expected names and opened the correct case studies with Enter. |
+| Emulated mobile, 390 × 844 | Both home links exposed **BL** and opened `/` by touch tap. All six cards exposed the expected names and opened the correct case studies by tap. |
+
+The live follow-up audit covered all 11 sitemap pages and the 404 page at both widths. All seven Case Studies filters passed, and visible labels matched accessible names as the mobile menu, Debug Log disclosures, KERES controls, animation controls, and 404 diagnostic changed state. The decorative KERES sketch was left as is. [Live sitemap](https://brianlidesign.vercel.app/sitemap.xml), [Case Studies](https://brianlidesign.vercel.app/case-studies), [404 page](https://brianlidesign.vercel.app/missing-page)
