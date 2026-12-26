@@ -1,9 +1,10 @@
 import Link from "next/link";
-import type { AnchorHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ComponentProps, ReactNode } from "react";
 
 type SiteLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
   children: ReactNode;
+  onNavigate?: ComponentProps<typeof Link>["onNavigate"];
 };
 
 function usesNativeNavigation(href: string) {
@@ -14,7 +15,7 @@ function usesNativeNavigation(href: string) {
   );
 }
 
-export function SiteLink({ href, children, ...props }: SiteLinkProps) {
+export function SiteLink({ href, children, onNavigate, ...props }: SiteLinkProps) {
   if (usesNativeNavigation(href)) {
     return (
       <a href={href} {...props}>
@@ -24,7 +25,7 @@ export function SiteLink({ href, children, ...props }: SiteLinkProps) {
   }
 
   return (
-    <Link href={href} prefetch={false} {...props}>
+    <Link href={href} onNavigate={onNavigate} prefetch={false} {...props}>
       {children}
     </Link>
   );

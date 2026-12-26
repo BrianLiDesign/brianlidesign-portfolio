@@ -6,6 +6,7 @@ import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import { SiteLink } from "@/components/ui/site-link";
 import { contactEmailHref, footerLinks, navItems } from "@/content/site";
 import { trackNavClick } from "@/lib/analytics-events";
+import { routes } from "@/lib/routes";
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -16,6 +17,18 @@ export function MobileNav() {
   const pathname = usePathname();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
+  const pendingPath = useRef<string | null>(null);
+
+  useEffect(() => {
+    const destination = pendingPath.current;
+    pendingPath.current = null;
+    if (destination !== pathname) return;
+
+    const main = document.getElementById("main-content");
+    const heading = main?.querySelector("h1");
+    if (heading) heading.tabIndex = -1;
+    (heading ?? main)?.focus();
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) {
@@ -95,7 +108,16 @@ export function MobileNav() {
               key={item.href}
               onClick={() => {
                 trackNavClick(item.label, "mobile");
+                if (item.href === routes.resumePdf) setOpen(false);
+              }}
+              onNavigate={(event) => {
                 setOpen(false);
+                if (pathname === item.href) {
+                  event.preventDefault();
+                  buttonRef.current?.focus();
+                } else {
+                  pendingPath.current = item.href;
+                }
               }}
             >
               <span>{item.label}</span>

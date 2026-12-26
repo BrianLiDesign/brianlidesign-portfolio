@@ -323,6 +323,48 @@ test("expanded navigation: labels, Escape, focus return and trap", async ({ page
   await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeFocused();
 });
 
+for (const { from, label, destination } of [
+  { from: "/case-studies/keres", label: "Case Studies project evidence", destination: "/case-studies" },
+  { from: "/", label: "About background and values", destination: "/about" },
+  { from: "/", label: "Debug Log engineering decisions", destination: "/debug-log" },
+]) {
+  test(`mobile menu moves keyboard focus to the heading on ${destination}`, async ({ page }) => {
+    await page.setViewportSize(viewports.mobile);
+    await open(page, from);
+
+    const toggle = page.getByRole("button", { name: "Open navigation menu" });
+    await tabTo(toggle);
+    await page.keyboard.press("Enter");
+    const panel = page.getByRole("navigation", { name: "Mobile navigation" });
+    await tabTo(panel.getByRole("link", { name: label, exact: true }));
+    await page.keyboard.press("Enter");
+
+    await expect(page).toHaveURL(destination);
+    await expect(panel).toBeHidden();
+    const heading = page.getByRole("main").getByRole("heading", { level: 1 });
+    await expect(heading).toBeFocused();
+    await expect(heading).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test("selecting the current page in the mobile menu returns focus to its toggle", async ({ page }) => {
+  await page.setViewportSize(viewports.mobile);
+  await open(page, "/case-studies");
+  const toggle = page.getByRole("button", { name: "Open navigation menu" });
+  await tabTo(toggle);
+  await page.keyboard.press("Enter");
+  const panel = page.getByRole("navigation", { name: "Mobile navigation" });
+  const current = panel.getByRole("link", { name: "Case Studies project evidence", exact: true });
+  await tabTo(current);
+  await page.keyboard.press("Enter");
+
+  await expect(page).toHaveURL("/case-studies");
+  await expect(panel).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "All", exact: true })).toBeFocused();
+});
+
 test("skip link is first and moves focus to main content", async ({ page }) => {
   await page.setViewportSize(viewports.laptop);
   await open(page);
