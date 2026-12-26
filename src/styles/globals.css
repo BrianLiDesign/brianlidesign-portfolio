@@ -430,11 +430,11 @@ input {
   min-width: 190px;
 }
 
-.not-found-button--secondary:hover:not(:disabled) {
+.not-found-button--secondary:hover:not([aria-disabled="true"]) {
   background: rgba(0, 180, 216, 0.1);
 }
 
-.not-found-button:disabled {
+.not-found-button[aria-disabled="true"] {
   cursor: wait;
   opacity: 0.72;
 }

@@ -81,6 +81,46 @@ for (const { pageName, route, status, name } of brandLinks) {
   }
 }
 
+for (const viewport of [viewports.laptop, viewports.mobile]) {
+  test(`404 diagnostic retains keyboard focus at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const response = await open(page, "/missing-page");
+    expect(response?.status()).toBe(404);
+
+    const diagnostic = page.getByRole("main").getByRole("button");
+    const attempt = page.locator(".route-inspector__attempt strong");
+    await tabTo(diagnostic);
+    await expect(diagnostic).toHaveAccessibleName("Run diagnostic");
+    await expect(attempt).toHaveText("00");
+
+    const start = new Date("2026-01-01T00:00:00Z");
+    await page.clock.install({ time: start });
+    await page.clock.pauseAt(new Date(start.getTime() + 60_000));
+    await page.keyboard.press("Enter");
+    await expect(diagnostic).toHaveAccessibleName("Scanning route…");
+    await expect(diagnostic).toBeFocused();
+    await expect(diagnostic).toBeDisabled();
+
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Space");
+    await expect(diagnostic).toBeFocused();
+    await page.clock.runFor(560);
+    await expect(diagnostic).toHaveAccessibleName("Run diagnostic");
+    await expect(diagnostic).toBeFocused();
+    await expect(diagnostic).toBeEnabled();
+    await expect(attempt).toHaveText("01");
+
+    await page.keyboard.press("Space");
+    await expect(diagnostic).toHaveAccessibleName("Scanning route…");
+    await page.keyboard.press("Tab");
+    const nextLink = page.getByRole("link", { name: "Verified destination /", exact: true });
+    await expect(nextLink).toBeFocused();
+    await page.clock.runFor(560);
+    await expect(attempt).toHaveText("02");
+    await expect(nextLink).toBeFocused();
+  });
+}
+
 test("desktop homepage has no detectable WCAG A/AA violations", async ({ page }) => {
   await page.setViewportSize(viewports.laptop);
   await open(page);

@@ -55,6 +55,8 @@ export default function NotFound() {
 	}, []);
 
 	function runDiagnostic() {
+		if (timeoutRef.current !== null) return;
+
 		setStatus("SCANNING");
 		timeoutRef.current = setTimeout(() => {
 			setAttempts((current) => current + 1);
@@ -119,8 +121,8 @@ export default function NotFound() {
 							/>
 						</Link>
 						<button
+							aria-disabled={isScanning}
 							className="not-found-button not-found-button--secondary"
-							disabled={isScanning}
 							onClick={runDiagnostic}
 							type="button"
 						>
