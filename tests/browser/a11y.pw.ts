@@ -188,6 +188,44 @@ test("case-study index filters keep their project links and keyboard focus", asy
   await expect(page).toHaveURL(/\/case-studies\/operation-surf$/);
 });
 
+for (const viewport of [viewports.laptop, viewports.mobile]) {
+  test(`Tab and Shift+Tab bring focus below the sticky header at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await open(page, "/case-studies");
+
+    const desktop = viewport === viewports.laptop;
+    const filters = page.getByRole("group", { name: "Filter case studies" });
+    const target = desktop
+      ? page.getByRole("link", { name: "Operation Surf backend/API evidence", exact: true })
+      : filters.getByRole("button", { name: "Community", exact: true });
+    const previous = desktop
+      ? page.getByRole("link", { name: "Spontus full-stack marketplace trust system", exact: true })
+      : filters.getByRole("button", { name: "Product", exact: true });
+    const next = page.getByRole("link", {
+      name: desktop ? "KERES View case study" : "KERES simulation, control, and verification",
+      exact: true,
+    });
+
+    for (const [neighbor, key] of [[previous, "Tab"], [next, "Shift+Tab"]] as const) {
+      await neighbor.evaluate((el) => el.focus({ preventScroll: true }));
+      await target.evaluate((el) => window.scrollTo({
+        top: window.scrollY + el.getBoundingClientRect().top - 8,
+        behavior: "instant",
+      }));
+      const header = page.getByRole("banner");
+      const headerBox = await header.boundingBox();
+      if (!headerBox) throw new Error("The sticky header has no layout box.");
+
+      await page.keyboard.press(key);
+      await expect(target).toBeFocused();
+      await expect.poll(async () => (await target.boundingBox())?.y).toBeGreaterThanOrEqual(
+        headerBox.y + headerBox.height + 7,
+      );
+      await expect(target).toBeInViewport({ ratio: 1 });
+    }
+  });
+}
+
 test("narrow mobile homepage has no detectable violations", async ({ page }) => {
   await page.setViewportSize(viewports.short);
   await open(page);

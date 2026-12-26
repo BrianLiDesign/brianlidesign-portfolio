@@ -5,6 +5,7 @@
 }
 
 html {
+  --site-header-height: 68px;
   background: var(--color-paper);
   color: var(--color-ink);
   scroll-behavior: smooth;
@@ -60,6 +61,11 @@ input {
   outline-offset: 4px;
 }
 
+:where(body:not(:has(.not-found-page))) > :where(main, .contact-cta):focus-visible,
+:where(body:not(:has(.not-found-page))) > :where(main, .site-footer) :focus-visible {
+  scroll-margin-block-start: calc(var(--site-header-height) + 8px);
+}
+
 .button:focus-visible,
 .site-header__link:focus-visible,
 .mobile-nav__button:focus-visible,
@@ -76,7 +82,7 @@ input {
   display: flex;
   gap: 1rem;
   justify-content: space-between;
-  min-height: 68px;
+  min-height: var(--site-header-height);
   padding: 0 var(--space-page);
   position: sticky;
   top: 0;
