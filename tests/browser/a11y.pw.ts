@@ -119,6 +119,27 @@ for (const viewport of [viewports.laptop, viewports.mobile]) {
     await expect(attempt).toHaveText("02");
     await expect(nextLink).toBeFocused();
   });
+
+  test(`404 controls show keyboard focus in forced colors at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ forcedColors: "active" });
+    const response = await open(page, "/missing-page");
+    expect(response?.status()).toBe(404);
+
+    const controls = [
+      page.getByRole("link", { name: "BL Brian Li · Systems Lab home", exact: true }),
+      page.getByRole("link", { name: "Return to portfolio", exact: true }),
+      page.getByRole("button", { name: "Run diagnostic", exact: true }),
+      page.getByRole("link", { name: "Verified destination /", exact: true }),
+    ];
+    await tabTo(controls[0]);
+    for (const [index, control] of controls.entries()) {
+      if (index > 0) await page.keyboard.press("Tab");
+      await expect(control).toBeFocused();
+      await expect(control).toHaveCSS("outline-style", "solid");
+      await expect(control).toHaveCSS("outline-width", "2px");
+    }
+  });
 }
 
 test("desktop homepage has no detectable WCAG A/AA violations", async ({ page }) => {

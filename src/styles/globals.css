@@ -404,6 +404,15 @@ input {
   outline: none;
 }
 
+@media (forced-colors: active) {
+  .not-found-button:focus-visible,
+  .not-found-brand:focus-visible,
+  .not-found-copy__verified:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 3px;
+  }
+}
+
 .not-found-button--primary {
   background: var(--not-found-signal);
   color: var(--not-found-signal-foreground);
