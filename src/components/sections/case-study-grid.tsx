@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { CSSProperties, PointerEvent } from "react";
+import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { trackCaseStudyOpen } from "@/lib/analytics-events";
-import { projects } from "@/content/projects";
+import { type Project, projects } from "@/content/projects";
 import { CaseStudyTag } from "@/components/ui/case-study-tag";
 import styles from "./case-study-grid.module.css";
 
@@ -38,7 +38,6 @@ const recommendedReading = [
 ] as const;
 
 const flipStates = ["wait", "press", "release", "update"];
-const hoverDigits = [0, 1, 2, 3];
 
 const digitSegments: Record<number, number[]> = {
   0: [0, 1, 2, 3, 4, 5],
@@ -68,9 +67,11 @@ function getPointerRatio(event: PointerEvent<HTMLDivElement>) {
   return Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
 }
 
-function FlipThatDigitArtifact() {
-  const [zone, setZone] = useState(1);
-  const [artifactHover, setArtifactHover] = useState(false);
+function FlipThatDigitArtifact({ zone, instructionsId, onPointerZone }: {
+  zone: number | null;
+  instructionsId: string;
+  onPointerZone: (zone: number | null) => void;
+}) {
   const [clockDigit, setClockDigit] = useState(0);
 
   useEffect(() => {
@@ -80,11 +81,11 @@ function FlipThatDigitArtifact() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const displayDigit = artifactHover ? hoverDigits[zone] : clockDigit;
+  const displayDigit = zone ?? clockDigit;
   const activeSegments = digitSegments[displayDigit] ?? [];
 
   const handleArtifactPointer = (event: PointerEvent<HTMLDivElement>) => {
-    setZone(Math.min(3, Math.floor(getPointerRatio(event) * 4)));
+    onPointerZone(Math.min(flipStates.length - 1, Math.floor(getPointerRatio(event) * flipStates.length)));
   };
 
   return (
@@ -92,8 +93,9 @@ function FlipThatDigitArtifact() {
       className="project-artifact project-artifact--logic"
       aria-label="FPGA state machine artifact"
       onPointerMove={handleArtifactPointer}
-      onPointerEnter={() => setArtifactHover(true)}
-      onPointerLeave={() => setArtifactHover(false)}
+      onPointerEnter={handleArtifactPointer}
+      onPointerLeave={() => onPointerZone(null)}
+      onPointerCancel={() => onPointerZone(null)}
       role="img"
     >
       <div className="flip-artifact__module">
@@ -101,7 +103,7 @@ function FlipThatDigitArtifact() {
           <span>clk scan / debounced input</span>
           <span className="flip-artifact__mode">
             <i aria-hidden="true" />
-            {artifactHover ? "scrub" : "cycle"}
+            {zone === null ? "cycle" : "scrub"}
           </span>
         </div>
 
@@ -144,7 +146,7 @@ function FlipThatDigitArtifact() {
 
           <div className="flip-artifact__states">
             {flipStates.map((state, index) => {
-              const active = index === zone && artifactHover;
+              const active = index === zone;
               return (
                 <div
                   className={`flip-artifact__state ${active ? "is-active" : ""}`}
@@ -158,9 +160,14 @@ function FlipThatDigitArtifact() {
               );
             })}
 
-            <p className="flip-artifact__note">
-              Cycles 0-9 like a scanned seven-segment display; hover to scrub
-              WAIT -&gt; PRESS -&gt; RELEASE -&gt; UPDATE.
+            <p className={`flip-artifact__note ${styles.previewInstructions}`}>
+              <span className={styles.pointerInstructions}>
+                Cycles 0-9 like a scanned seven-segment display; hover to scrub
+                WAIT -&gt; PRESS -&gt; RELEASE -&gt; UPDATE.
+              </span>
+              <span className={styles.keyboardInstructions} id={instructionsId}>
+                Use Left or Right Arrow to scrub. Enter opens the case study.
+              </span>
             </p>
           </div>
         </div>
@@ -223,10 +230,6 @@ function ProjectArtifact({ slug }: ProjectArtifactProps) {
     );
   }
 
-  if (slug === "flip-that-digit") {
-    return <FlipThatDigitArtifact />;
-  }
-
   if (slug === "operation-surf") {
     return (
       <div
@@ -286,6 +289,94 @@ type CaseStudyGridProps = {
   trackLocation?: "home_grid" | "case_studies_page";
 };
 
+type PreviewScrub = { zone: number; input: "keyboard" | "pointer" };
+
+function ProjectCard({ project, index, trackLocation }: {
+  project: Project;
+  index: number;
+  trackLocation: NonNullable<CaseStudyGridProps["trackLocation"]>;
+}) {
+  const [scrub, setScrub] = useState<PreviewScrub | null>(null);
+  const hasScrubbablePreview = project.slug === "flip-that-digit";
+  const titleId = `case-study-title-${project.slug}`;
+  const actionId = `case-study-action-${project.slug}`;
+  const instructionsId = `case-study-preview-instructions-${project.slug}`;
+
+  function scrubWithKeyboard(event: KeyboardEvent<HTMLAnchorElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+    event.preventDefault();
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    setScrub((current) => {
+      const start = current?.zone ?? (step > 0 ? -1 : 0);
+      return { input: "keyboard", zone: (start + step + flipStates.length) % flipStates.length };
+    });
+  }
+
+  function scrubWithPointer(zone: number | null) {
+    setScrub((current) => {
+      if (zone === null) return current?.input === "pointer" ? null : current;
+      if (current?.input === "pointer" && current.zone === zone) return current;
+      return { input: "pointer", zone };
+    });
+  }
+
+  function endKeyboardScrub() {
+    setScrub((current) => current?.input === "keyboard" ? null : current);
+  }
+
+  return (
+    <>
+      <Link
+        aria-describedby={hasScrubbablePreview ? instructionsId : undefined}
+        aria-keyshortcuts={hasScrubbablePreview ? "ArrowLeft ArrowRight" : undefined}
+        aria-labelledby={`${titleId} ${actionId}`}
+        className={styles.projectLink}
+        href={project.href}
+        onBlur={hasScrubbablePreview ? endKeyboardScrub : undefined}
+        onClick={() => trackCaseStudyOpen(project.slug, trackLocation)}
+        onKeyDown={hasScrubbablePreview ? scrubWithKeyboard : undefined}
+      >
+        <article className={styles.project}>
+          <div className={styles.copy}>
+            <div className={styles.fileMeta}>
+              <span>case file {String(index + 1).padStart(2, "0")}</span>
+              <p>{project.label}</p>
+            </div>
+            <h2 id={titleId}>{project.title}</h2>
+            <p className={styles.role}>Role: {project.role}</p>
+            <p>{project.summary}</p>
+            <p className={styles.evidence}>{project.evidence}</p>
+            <p className={styles.note}>note: {project.note}</p>
+            <div className={styles.tags}>
+              {project.tags.map((tag) => (
+                <CaseStudyTag key={tag} label={tag} />
+              ))}
+            </div>
+          </div>
+          <div className={styles.artifact}>
+            <p className={styles.maturity}>{project.maturity}</p>
+            {hasScrubbablePreview ? (
+              <FlipThatDigitArtifact
+                instructionsId={instructionsId}
+                onPointerZone={scrubWithPointer}
+                zone={scrub?.zone ?? null}
+              />
+            ) : <ProjectArtifact slug={project.slug} />}
+            <span className={styles.action} id={actionId}>View case study</span>
+          </div>
+        </article>
+      </Link>
+      {hasScrubbablePreview && (
+        <span className="flip-artifact__status" role="status">
+          {scrub?.input === "keyboard" ? `${flipStates[scrub.zone]}, digit ${scrub.zone}.` : ""}
+        </span>
+      )}
+    </>
+  );
+}
+
 export function CaseStudyGrid({
   trackLocation = "home_grid",
 }: CaseStudyGridProps) {
@@ -337,39 +428,7 @@ export function CaseStudyGrid({
       </div>
       <div className={styles.projectList}>
         {visibleProjects.map((project, index) => (
-          <Link
-            aria-labelledby={`case-study-title-${project.slug} case-study-action-${project.slug}`}
-            className={styles.projectLink}
-            href={project.href}
-            key={project.slug}
-            onClick={() => trackCaseStudyOpen(project.slug, trackLocation)}
-          >
-            <article className={styles.project}>
-              <div className={styles.copy}>
-                <div className={styles.fileMeta}>
-                  <span>case file {String(index + 1).padStart(2, "0")}</span>
-                  <p>{project.label}</p>
-                </div>
-                <h2 id={`case-study-title-${project.slug}`}>{project.title}</h2>
-                <p className={styles.role}>Role: {project.role}</p>
-                <p>{project.summary}</p>
-                <p className={styles.evidence}>{project.evidence}</p>
-                <p className={styles.note}>note: {project.note}</p>
-                <div className={styles.tags}>
-                  {project.tags.map((tag) => (
-                    <CaseStudyTag key={tag} label={tag} />
-                  ))}
-                </div>
-              </div>
-              <div className={styles.artifact}>
-                <p className={styles.maturity}>{project.maturity}</p>
-                <ProjectArtifact slug={project.slug} />
-                <span className={styles.action} id={`case-study-action-${project.slug}`}>
-                  View case study
-                </span>
-              </div>
-            </article>
-          </Link>
+          <ProjectCard key={project.slug} project={project} index={index} trackLocation={trackLocation} />
         ))}
       </div>
     </section>

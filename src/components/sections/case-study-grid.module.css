@@ -218,6 +218,24 @@
   text-underline-offset: 0.14em;
 }
 
+.previewInstructions {
+  position: relative;
+}
+
+.keyboardInstructions {
+  inset: 0;
+  position: absolute;
+  visibility: hidden;
+}
+
+.projectLink:focus-visible .pointerInstructions {
+  visibility: hidden;
+}
+
+.projectLink:focus-visible .keyboardInstructions {
+  visibility: visible;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .projectLink:hover :global(.artifact-jitter) span {
     transform: scaleY(1.12);

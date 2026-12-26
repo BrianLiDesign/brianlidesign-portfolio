@@ -250,6 +250,43 @@ test("case-study index filters keep their project links and keyboard focus", asy
 });
 
 for (const viewport of [viewports.laptop, viewports.mobile]) {
+  test(`Flip That Digit card scrubs by keyboard at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await open(page, "/case-studies");
+
+    const card = page.getByRole("link", { name: "Flip That Digit View case study", exact: true });
+    const preview = card.getByRole("img", { name: "FPGA state machine artifact", exact: true });
+    const display = preview.locator(".flip-artifact__display");
+    const status = page.getByRole("main").getByRole("status");
+    await tabTo(card);
+
+    const steps = [
+      ["ArrowRight", "wait", 0],
+      ["ArrowRight", "press", 1],
+      ["ArrowRight", "release", 2],
+      ["ArrowRight", "update", 3],
+      ["ArrowRight", "wait", 0],
+      ["ArrowLeft", "update", 3],
+    ] as const;
+    for (const [key, state, digit] of steps) {
+      await page.keyboard.press(key);
+      await expect(card).toBeFocused();
+      await expect(preview.locator(".flip-artifact__state.is-active")).toContainText(state);
+      await expect(display).toHaveAttribute("aria-label", `Seven-segment display showing ${digit}`);
+      await expect(status).toHaveText(`${state}, digit ${digit}.`);
+    }
+    await expect(card).toHaveAccessibleDescription("Use Left or Right Arrow to scrub. Enter opens the case study.");
+    await expect(page).toHaveURL("/case-studies");
+
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Operation Surf View case study", exact: true })).toBeFocused();
+    await expect(preview.locator(".flip-artifact__mode")).toHaveText("cycle");
+    await page.keyboard.press("Shift+Tab");
+    await expect(card).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL("/case-studies/flip-that-digit");
+  });
+
   test(`Tab and Shift+Tab bring focus below the sticky header at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await open(page, "/case-studies");

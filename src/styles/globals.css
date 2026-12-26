@@ -3372,7 +3372,8 @@ input[type="range"] {
   gap: 0.55rem;
 }
 
-.case-visual__state-status {
+.case-visual__state-status,
+.flip-artifact__status {
   clip-path: inset(50%);
   height: 1px;
   overflow: hidden;
