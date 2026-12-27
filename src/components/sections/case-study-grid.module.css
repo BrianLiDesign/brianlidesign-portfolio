@@ -218,6 +218,10 @@
   text-underline-offset: 0.14em;
 }
 
+.previewBody {
+  scroll-margin-block: calc(var(--site-header-height) + 8px) 8px;
+}
+
 .previewInstructions {
   position: relative;
 }

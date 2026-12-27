@@ -249,7 +249,7 @@ test("case-study index filters keep their project links and keyboard focus", asy
   await expect(page).toHaveURL(/\/case-studies\/operation-surf$/);
 });
 
-for (const viewport of [viewports.laptop, viewports.mobile]) {
+for (const viewport of [viewports.laptop, viewports.mobile, viewports.short]) {
   test(`Flip That Digit card scrubs by keyboard at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await open(page, "/case-studies");
@@ -257,8 +257,13 @@ for (const viewport of [viewports.laptop, viewports.mobile]) {
     const card = page.getByRole("link", { name: "Flip That Digit View case study", exact: true });
     const preview = card.getByRole("img", { name: "FPGA state machine artifact", exact: true });
     const display = preview.locator(".flip-artifact__display");
+    const hint = preview.getByText("Use Left or Right Arrow to scrub. Enter opens the case study.", { exact: true });
     const status = page.getByRole("main").getByRole("status");
     await tabTo(card);
+
+    await expect(hint).toBeVisible();
+    await expect(hint).toBeInViewport({ ratio: 1 });
+    await expect(display).toBeInViewport({ ratio: 1 });
 
     const steps = [
       ["ArrowRight", "wait", 0],
@@ -283,10 +288,14 @@ for (const viewport of [viewports.laptop, viewports.mobile]) {
     await expect(preview.locator(".flip-artifact__mode")).toHaveText("cycle");
     await page.keyboard.press("Shift+Tab");
     await expect(card).toBeFocused();
+    await expect(hint).toBeInViewport({ ratio: 1 });
+    await expect(display).toBeInViewport({ ratio: 1 });
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL("/case-studies/flip-that-digit");
   });
+}
 
+for (const viewport of [viewports.laptop, viewports.mobile]) {
   test(`Tab and Shift+Tab bring focus below the sticky header at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await open(page, "/case-studies");

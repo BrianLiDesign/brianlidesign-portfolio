@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties, FocusEvent, KeyboardEvent, PointerEvent, Ref } from "react";
 import { trackCaseStudyOpen } from "@/lib/analytics-events";
 import { type Project, projects } from "@/content/projects";
 import { CaseStudyTag } from "@/components/ui/case-study-tag";
@@ -67,10 +67,11 @@ function getPointerRatio(event: PointerEvent<HTMLDivElement>) {
   return Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
 }
 
-function FlipThatDigitArtifact({ zone, instructionsId, onPointerZone }: {
+function FlipThatDigitArtifact({ zone, instructionsId, onPointerZone, bodyRef }: {
   zone: number | null;
   instructionsId: string;
   onPointerZone: (zone: number | null) => void;
+  bodyRef: Ref<HTMLDivElement>;
 }) {
   const [clockDigit, setClockDigit] = useState(0);
 
@@ -107,7 +108,7 @@ function FlipThatDigitArtifact({ zone, instructionsId, onPointerZone }: {
           </span>
         </div>
 
-        <div className="flip-artifact__body">
+        <div className={`flip-artifact__body ${styles.previewBody}`} ref={bodyRef}>
           <svg
             aria-label={`Seven-segment display showing ${displayDigit}`}
             className="flip-artifact__display"
@@ -297,10 +298,23 @@ function ProjectCard({ project, index, trackLocation }: {
   trackLocation: NonNullable<CaseStudyGridProps["trackLocation"]>;
 }) {
   const [scrub, setScrub] = useState<PreviewScrub | null>(null);
+  const previewBody = useRef<HTMLDivElement>(null);
   const hasScrubbablePreview = project.slug === "flip-that-digit";
   const titleId = `case-study-title-${project.slug}`;
   const actionId = `case-study-action-${project.slug}`;
   const instructionsId = `case-study-preview-instructions-${project.slug}`;
+
+  function revealPreviewOnFocus(event: FocusEvent<HTMLAnchorElement>) {
+    const link = event.currentTarget;
+    if (!link.matches(":focus-visible")) return;
+
+    // Let native focus scrolling finish before revealing the display and hint together.
+    requestAnimationFrame(() => {
+      if (link === document.activeElement && link.matches(":focus-visible")) {
+        previewBody.current?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+      }
+    });
+  }
 
   function scrubWithKeyboard(event: KeyboardEvent<HTMLAnchorElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -336,6 +350,7 @@ function ProjectCard({ project, index, trackLocation }: {
         href={project.href}
         onBlur={hasScrubbablePreview ? endKeyboardScrub : undefined}
         onClick={() => trackCaseStudyOpen(project.slug, trackLocation)}
+        onFocus={hasScrubbablePreview ? revealPreviewOnFocus : undefined}
         onKeyDown={hasScrubbablePreview ? scrubWithKeyboard : undefined}
       >
         <article className={styles.project}>
@@ -359,6 +374,7 @@ function ProjectCard({ project, index, trackLocation }: {
             <p className={styles.maturity}>{project.maturity}</p>
             {hasScrubbablePreview ? (
               <FlipThatDigitArtifact
+                bodyRef={previewBody}
                 instructionsId={instructionsId}
                 onPointerZone={scrubWithPointer}
                 zone={scrub?.zone ?? null}
