@@ -37,7 +37,7 @@
   border-top: var(--rule);
 }
 
-.section[id] {
+.sectionHeading h2[id] {
   scroll-margin-top: 5.5rem;
 }
 

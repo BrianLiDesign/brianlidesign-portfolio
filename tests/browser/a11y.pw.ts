@@ -595,6 +595,30 @@ test("Flip That Digit display and board evidence remain usable at 320px", async 
   await expect(page).toHaveURL(/\/basys3-board-mapping\.png$/);
 });
 
+for (const viewport of [viewports.laptop, viewports.mobile]) {
+  test(`KERES architecture jump moves keyboard focus at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await open(page, "/case-studies/keres");
+    const main = page.getByRole("main");
+    await tabTo(main.getByRole("link", { name: "Explore the system", exact: true }));
+    await page.keyboard.press("Enter");
+
+    await expect(page).toHaveURL(/#architecture$/);
+    const heading = main.getByRole("heading", {
+      name: "Simulation, coordination, control, and evidence stay connected.",
+    });
+    await expect(heading).toBeFocused();
+    await expect(heading).toBeInViewport({ ratio: 1 });
+
+    await page.keyboard.press("Tab");
+    const firstStage = main.getByRole("list", { name: "KERES system architecture" }).getByRole("button").first();
+    await expect(firstStage).toBeFocused();
+    await expect(firstStage).toBeInViewport();
+    await page.keyboard.press("Space");
+    await expect(firstStage).toHaveAttribute("aria-pressed", "true");
+  });
+}
+
 test("KERES case-study evidence remains keyboard operable at 320px", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize(viewports.short);
@@ -617,13 +641,18 @@ test("KERES case-study evidence remains keyboard operable at 320px", async ({ pa
 
   await main.getByRole("link", { name: "Explore the system" }).press("Enter");
   await expect(page).toHaveURL(/#architecture$/);
+  await expect(main.locator("h2#architecture")).toBeFocused();
   const architecture = main.getByRole("list", { name: "KERES system architecture" });
   const stages = architecture.getByRole("button");
   await expect(stages).toHaveCount(7);
+  await page.keyboard.press("Tab");
+  await expect(stages.first()).toBeFocused();
   const stage = stages.nth(1);
   await stage.press("Space");
   await expect(stage).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#architecture [aria-live] strong")).toHaveText(await stage.locator("strong").innerText());
+  await expect(main.locator(".keres-architecture__detail[aria-live] strong")).toHaveText(
+    await stage.locator("strong").innerText(),
+  );
 
   const formations = main.getByRole("group", { name: "Formation family" }).getByRole("button");
   await expect(formations).toHaveCount(6);

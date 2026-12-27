@@ -20,9 +20,9 @@ export function KeresCaseStudy() {
           </p>
           <p className={styles.thesis}>{keresProject.thesis}</p>
           <div className={styles.actions} aria-label="KERES case-study actions" role="group">
-            <ButtonLink href="#architecture" variant="primary">
+            <a href="#architecture" className="button button--primary">
               Explore the system
-            </ButtonLink>
+            </a>
             <ButtonLink href={routes.resumePdf} variant="quiet">
               Download resume
             </ButtonLink>
@@ -82,11 +82,13 @@ export function KeresCaseStudy() {
         </div>
       </section>
 
-      <section className={styles.section} id="architecture">
+      <section className={styles.section}>
         <div className={styles.sectionHeading}>
           <div>
             <p className={styles.label}>System architecture</p>
-            <h2>Simulation, coordination, control, and evidence stay connected.</h2>
+            <h2 id="architecture" tabIndex={-1}>
+              Simulation, coordination, control, and evidence stay connected.
+            </h2>
           </div>
           <p className={styles.sectionIntro}>
             Select a stage to see its responsibility. Teal marks the software path Brian helped build, integrate, or harden.
